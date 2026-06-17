@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conic Sections Quiz</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d0d1a;
+        }
+        #root {
+            min-height: 100vh;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            60% {
+                transform: translateX(8px);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed44;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed66;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        const CORRECT_PASSWORD = "Percentsquid@fgh591616";
+
+        const questions = [
+            // Parabola (1-29)
+            { id: 1, section: "Parabola", q: "For the parabola y² = 4x; equation of axis and coordinates of the vertex will be", options: ["x = 0; (0,0)", "y = 0; (0,0)", "y = x; (2,0)", "y = x; (0,2)"], answer: 1 },
+            { id: 2, section: "Parabola", q: "For the parabola y² = 16x; focus and equation of directrix will be", options: ["(4,0); x = 4", "(-4,0); x = -4", "(4,0); x = -4", "(4,0); y = -4"], answer: 2 },
+            { id: 3, section: "Parabola", q: "The coordinates of the Latus Rectum of the parabola x² = -4y are", options: ["(±2, -1)", "(±1, 2)", "(3, ±2)", "None"], answer: 0 },
+            { id: 4, section: "Parabola", q: "The equation of directrix and equation of axis of x² = -4y is", options: ["y = 0, x = 0", "y = -1, x = 0", "y = 1, x = 1", "y = 1, x = 0"], answer: 3 },
+            { id: 5, section: "Parabola", q: "The focus and vertex of the parabola y² = -12x are at", options: ["(-3,0), (0,0)", "(3,0), (0,0)", "(2√3, 0), (0,0)", "(-2√3, 0), (0,0)"], answer: 0 },
+            { id: 6, section: "Parabola", q: "The length and equation of the Latus Rectum of the parabola x² = 10y is", options: ["10; x = 5/2", "10; y = -5/2", "10; x = -5/2", "10; y = 5/2"], answer: 3 },
+            { id: 7, section: "Parabola", q: "The focus of the curve y² - 8x - 6y - 23 = 0 is at", options: ["(+2, 3)", "(2, -3)", "(-2, 3)", "(-2, -3)"], answer: 0 },
+            { id: 8, section: "Parabola", q: "The vertex of curve y² - 8x - 6y - 23 = 0 is at", options: ["(+2, 3)", "(4, 3)", "(4, -3)", "(-4, 3)"], answer: 2 },
+            { id: 9, section: "Parabola", q: "The equation and length of the Latus Rectum of y² - 8x - 6y - 23 = 0 is", options: ["x = 2; 8", "x = -2; 8", "y = 2; 8", "y = -2; 8"], answer: 0 },
+            { id: 10, section: "Parabola", q: "The equation of directrix of the parabola y² - 6y - 6x + 21 = 0 is", options: ["2x = 1", "3x = 1", "-2x = 1", "-3x = 1"], answer: 0 },
+            { id: 11, section: "Parabola", q: "The equation of the Latus Rectum of parabola x = y² - 4y + 2 is", options: ["4x = 7", "4y = 7", "4x = -7", "4y = -7"], answer: 0 },
+            { id: 12, section: "Parabola", q: "The length and equation of the Latus Rectum of y² - 6y - 6x + 21 = 0 is", options: ["x = -7/2; 12", "y = -7/2; 12", "x = 7/4; 12", "None of these"], answer: 0 },
+            { id: 13, section: "Parabola", q: "The ends of the Latus Rectum of the parabola x = y² - 4y + 2 are", options: ["(-7/4, 5/2), (-7/4, 3/2)", "(-7/4, 5/4), (-7/4, 3/4)", "(-7/4, -5/2), (-7/4, -3/2)", "(-7/4, -5/4), (-7/4, -3/4)"], answer: 0 },
+            { id: 14, section: "Parabola", q: "Equation of parabola with vertex (0,0) and focus (3,0) is", options: ["y² = 8x", "y² = 6x", "y² = 4x", "y² = 12x"], answer: 3 },
+            { id: 15, section: "Parabola", q: "The equation of parabola with focus (-2,0) and directrix x - 2 = 0 is", options: ["y² = 10x", "y² = 12x", "y² = -8x", "x² = 12y"], answer: 2 },
+            { id: 16, section: "Parabola", q: "The equation of parabola with vertex (3,2) and the ends of focal chord are (5,6) and (5,-2)", options: ["y² - 12x + 28 = 0", "y² + 12x - 28 = 0", "y² = -8x", "y² - 4y - 8x = -28"], answer: 3 },
+            { id: 17, section: "Parabola", q: "The equation of parabola with focus (-5,3) and directrix y = 7 is", options: ["x² - 10x + 65 = 0", "x² + 10x + 8y - 15 = 0", "x² - 10x - 8y + 65 = 0", "x² + 10x - 8y = 0"], answer: 2 },
+            { id: 18, section: "Parabola", q: "The graph of (x-2)² = 4y has", options: ["vertex at (4,2)", "focus at (2,0)", "directrix equation y = -1", "latus rectum = 2"], answer: 2 },
+            { id: 19, section: "Parabola", q: "Find the equation of the parabola symmetric about the y-axis, vertex at origin, passing through (5, 2)", options: ["x² = 25y", "x² = -25y", "y² = 25x", "None of these"], answer: 0 },
+            { id: 20, section: "Parabola", q: "Parabola with vertex at origin, directrix y = -3, axis on x or y axis", options: ["x² = 6y", "x² = 12y", "y² = 12x", "Both A & B"], answer: 1 },
+            { id: 21, section: "Parabola", q: "A parabola has focus at (2,2) and directrix y = -4. Its equation will be", options: ["x² + 4x + 12y - 8 = 0", "x² - 4x + 12y - 8 = 0", "x² + 4x - 12y - 8 = 0", "x² - 4x - 12y - 8 = 0"], answer: 1 },
+            { id: 22, section: "Parabola", q: "Equation for parabola with vertex at (1,2) and focus at (4,2)", options: ["y² + 4y + 12x + 16 = 0", "y² + 4y - 12x + 16 = 0", "y² - 4y + 12x + 16 = 0", "None of these"], answer: 1 },
+            { id: 23, section: "Parabola", q: "Equation for parabola with vertex (1,1) and directrix y = -2", options: ["(x-1)² = 12(y-1)", "(x+1)² = 12(y+1)", "(x-1)² = 4(y-1)", "(x-1)² = -12(y-1)"], answer: 0 },
+            { id: 24, section: "Parabola", q: "Equation of parabola with focus (0,-3) and directrix y = 3", options: ["x² = 12y", "x² = -12y", "x² = 4y", "x² = -4y"], answer: 1 },
+            { id: 25, section: "Parabola", q: "Equation of parabola with axis at y = 0 and passing through (3,2)", options: ["y² = 5(x - 19/5)", "y² = 5(x - 17/5)", "y² = -5(x - 19/5)", "y² = -5(x - 17/5)"], answer: 0 },
+            { id: 26, section: "Parabola", q: "Parabola with vertex (2,3), ends of latus rectum (7/2, 0) & (7/2, 6)", options: ["(y-3)² = 6(x-2)", "(y+3)² = 6(x+2)", "(x-3)² = 6(y-2)", "(x+3)² = 6(y+2)"], answer: 0 },
+            { id: 27, section: "Parabola", q: "Eccentricity of a parabola is:", options: ["1", "> 1", "< 1", "< 0"], answer: 0 },
+            { id: 28, section: "Parabola", q: "Parabola with axis on x or y-axis, vertex at origin, directrix x = 6", options: ["y² = 12x", "y² = -12x", "y² = 24x", "y² = -24x"], answer: 3 },
+            { id: 29, section: "Parabola", q: "A parabola has its axis at y-axis and passes through (4, 2). Its equation will be", options: ["x² = 8y", "x² = -8y", "x² = 2y", "x² = -2y"], answer: 0 },
+            // Ellipse (30-69)
+            { id: 30, section: "Ellipse", q: "Ellipse 9x² + 16y² = 144. Coordinates of its focus will be", options: ["(±√5, 0)", "(±√7, 0)", "(0, ±√10)", "(0, ±√5)"], answer: 0 },
+            { id: 31, section: "Ellipse", q: "Ellipse 2x² + y² = 10. Coordinates of its vertex will be", options: ["(±√10, 0)", "(±√5, 0)", "(0, ±√10)", "(0, ±√5)"], answer: 2 },
+            { id: 32, section: "Ellipse", q: "Ellipse x² + 4y² = 4. Length of its major & minor axis will be", options: ["4 & 2", "4 & 3", "8 & 4", "6 & 3"], answer: 0 },
+            { id: 33, section: "Ellipse", q: "Ellipse 4x² + 25y² = 100. The distance between the foci will be", options: ["2√19", "√19", "√21", "2√21"], answer: 3 },
+            { id: 34, section: "Ellipse", q: "Ellipse x² + 9y² = 9. The length of the latera recta will be", options: ["1/6", "1/3", "2/3", "1/2"], answer: 2 },
+            { id: 35, section: "Ellipse", q: "Ellipse 25x² + 4y² = 100. The end points of its minor axis will be", options: ["(0, ±2)", "(±2, 0)", "(±3, 0)", "(0, ±3)"], answer: 1 },
+            { id: 36, section: "Ellipse", q: "Ellipse 4x² + 7y² = 28. The endpoints of its major axis will be", options: ["(±√7, 0)", "(0, ±√7)", "(±√5, 0)", "(0, ±√5)"], answer: 0 },
+            { id: 37, section: "Ellipse", q: "Ellipse 25x² + 9y² = 225. The end points of the latera recta will be", options: ["(±9/4, ±4)", "(±8/5, ±4)", "(±9/5, ±6)", "(±9/5, ±4)"], answer: 3 },
+            { id: 38, section: "Ellipse", q: "Ellipse 2x² + y² = 12. The equation of the latera recta will be", options: ["y = ±√3", "x = ±√3", "x = ±√6", "y = ±√6"], answer: 1 },
+            { id: 39, section: "Ellipse", q: "Ellipse 9x² + 16y² = 144. Its eccentricity will be", options: ["√3/4", "√7/4", "√5/4", "3/4"], answer: 1 },
+            { id: 40, section: "Ellipse", q: "Ellipse 4x² + 25y² = 100. The equation of its directrices will be", options: ["√21 x = ±23", "√21 y = ±25", "√21 x = ±27", "√21 x = ±25"], answer: 3 },
+            { id: 41, section: "Ellipse", q: "Ellipse 2x² + y² = 12. The distance between its directrices is", options: ["4√6", "2√6", "√6", "3√6"], answer: 0 },
+            { id: 42, section: "Ellipse", q: "Eccentricity of the ellipse satisfies:", options: ["e < 1", "e = 1", "e > 1", "None of them"], answer: 0 },
+            { id: 43, section: "Ellipse", q: "Which one of the following is the equation of an ellipse?", options: ["x² + y² = 8", "x² + 25y² = 25", "x² + y² = 1", "25x² + 25y² = 1"], answer: 1 },
+            { id: 44, section: "Ellipse", q: "Curve 16x² + 9y² - 64x - 54y + 1 = 0. Coordinates of its foci will be", options: ["(2, 2 ± √7)", "(2 ± √7, 2)", "(2, 3 ± √7)", "(2 ± √7, 3)"], answer: 2 },
+            { id: 45, section: "Ellipse", q: "9(x-1)² + 16(y-3)² = 144. End points of its major axis", options: ["(-3,3) (3,3)", "(-2,3) (3,3)", "(-3,3) (4,3)", "(-3,3) (5,3)"], answer: 3 },
+            { id: 46, section: "Ellipse", q: "3(x+2)² + 4(y+1)² = 12. Endpoints of its minor axis will be", options: ["(-2, -1 ± √2)", "(-1, -1 ± √3)", "(-2, -1 ± √5)", "(-2, -1 ± √3)"], answer: 0 },
+            { id: 47, section: "Ellipse", q: "x² + 9y² + 2x - 18y + 1 = 0. Length of the latera recta will be", options: ["1/3", "2/3", "1/2", "3/4"], answer: 1 },
+            { id: 48, section: "Ellipse", q: "4x² + y² + 8x - 10y + 13 = 0. The eccentricity will be", options: ["√3/2", "1/√2", "0.7071", "0.9"], answer: 0 },
+            { id: 49, section: "Ellipse", q: "9x² + 16y² - 18x - 96y + 9 = 0. Endpoints of its latera recta will be", options: ["(1±√7, 5), (1±√7, 2)", "(1±√7, 5), (1±√7, 1)", "(1±√7, 1), (1±√7, 4)", "(1±√7, 21/4), (1±√7, 3/4)"], answer: 3 },
+            { id: 50, section: "Ellipse", q: "x² + 9y² + 2x - 18y + 1 = 0. Equation of its directrices will be", options: ["x + 1 = ±(9/7)√7", "y + 1 = ±(9/7)√7", "y + 1 = ±(9/8)√8", "x + 1 = ±(9/8)√8"], answer: 0 },
+            { id: 51, section: "Ellipse", q: "Centre of ellipse 9x² - 18x + 4y² + 16y = 11", options: ["(1, -2)", "(1, 0)", "(2, 0)", "(1, 2)"], answer: 0 },
+            { id: 52, section: "Ellipse", q: "Ellipse with center at origin, major axis along y-axis, major axis = 20, minor axis = 12", options: ["25x² + 9y² = 900", "5x² + 7y² = 35", "25x² + 9y² = 225", "6x² + y² = 36"], answer: 0 },
+            { id: 53, section: "Ellipse", q: "Ellipse, center at origin, minor axis along x-axis, major axis = 10, foci distance = 4", options: ["25x² + 8y² = 200", "25x² + 7y² = 175", "25x² + 6y² = 150", "25x² + 9y² = 225"], answer: 3 },
+            { id: 54, section: "Ellipse", q: "Ellipse, center at origin, minor axis along y-axis, minor axis = 16, foci distance = 6", options: ["25x² + 8y² = 200", "8x² + 25y² = 1600", "16x² + 25y² = 1600", "16x² + 25y² = 400"], answer: 2 },
+            { id: 55, section: "Ellipse", q: "Ellipse, center at origin, major axis along x-axis, e = √7/4, latera recta = 9/2", options: ["9x² + 16y² = 288", "9x² + 16y² = 144", "9x² + 16y² = 576", "9x² + 16y² = 484"], answer: 1 },
+            { id: 56, section: "Ellipse", q: "Ellipse, center at origin, major axis along x-axis, e = 3/4, endpoints of minor axis (0, ±2√7)", options: ["7x² + 16y² = 448", "7x² + 16y² = 224", "14x² + 8y² = 448", "14x² + 8y² = 224"], answer: 0 },
+            { id: 57, section: "Ellipse", q: "Ellipse, center at origin, minor axis along x-axis, e = √57/11, vertices (0, ±11)", options: ["121x² + 64y² = 7740", "121x² + 64y² = 7730", "64x² + 121y² = 7744", "121x² + 64y² = 7744"], answer: 3 },
+            { id: 58, section: "Ellipse", q: "Ellipse with foci (0, ±2), center (0,0), vertices (0, ±4)", options: ["16x² + 12y² = 0", "16x² + 12y² = 192", "12x² + 16y² = 100", "12x² + 16y² = 192"], answer: 3 },
+            { id: 59, section: "Ellipse", q: "Ellipse with center (0,0), directrix x = 16, length of latus rectum = 12", options: ["2x² + 6y² = 8", "7x² + 4y² = -5", "3x² + 4y² = 192", "10x² + y² = 100"], answer: 2 },
+            { id: 60, section: "Ellipse", q: "Ellipse with endpoints of major axis (±6, 0) and passing through (2,3)", options: ["(1/36)x² + (1/81)y² = 1", "(1/81)x² + (1/36)y² = 1", "(8/81)x² + (1/36)y² = 1", "(1/36)x² + (8/81)y² = 1"], answer: 3 },
+            { id: 61, section: "Ellipse", q: "Ellipse with foci (1,2) & (1,4) and minor axis = 2", options: ["2(x-1)² + (y-3)² = 2", "2(x-1)² + (y-3)² = 4", "2(x-3)² + (y-1)² = 2", "2(x-3)² + (y-1)² = 4"], answer: 0 },
+            { id: 62, section: "Ellipse", q: "Ellipse with endpoints of minor axis (±3, 0) and directrices 7y = ±16√7", options: ["9x² + 16y² = 144", "16x² + 9y² = 144", "16x² + 9y² = 288", "x² + 2y² = 4"], answer: 0 },
+            { id: 63, section: "Ellipse", q: "Ellipse with e = √8/3 and directrices 8y = ±9√8", options: ["9x² + y² = 9", "x² + 9y² = 9", "9x² + 2y² = 18", "2x² + 7y² = 28"], answer: 0 },
+            { id: 64, section: "Ellipse", q: "Ellipse with minor axis 4 units along x-axis, distance between directrices = (50/21)√21", options: ["4x² + 25y² = 100", "9x² + y² = 9", "4x² + 9y² = 36", "25x² + 4y² = 100"], answer: 0 },
+            { id: 65, section: "Ellipse", q: "Ellipse with foci on x = 4, minor axis on y = -3, major axis = 8, minor axis = 4", options: ["4x² + y² + 32x + 6y + 57 = 0", "4x² + y² + 32x + 6y - 57 = 0", "4x² + y² + 30x + 6y + 57 = 0", "4x² + y² - 32x + 6y + 57 = 0"], answer: 3 },
+            { id: 66, section: "Ellipse", q: "Ellipse with center (-2,1), foci (±√7 - 2, 1), major axis = 8", options: ["9(x+2)² + 10(y-1)² = 90", "8(x+2)² + 9(y-1)² = 72", "7(x+2)² + 8(y-1)² = 56", "9(x+2)² + 16(y-1)² = 144"], answer: 3 },
+            { id: 67, section: "Ellipse", q: "Ellipse with major axis on y = -3, minor axis on x = -2, major = 8, minor = 4", options: ["x² + 4y² + 4x + 24y + 24 = 0", "x² + 4y² + 4x + 24y - 24 = 0", "x² + 4y² + 4x - 24y + 24 = 0", "x² + 4y² + 4x - 24y - 24 = 0"], answer: 0 },
+            { id: 68, section: "Ellipse", q: "Ellipse with vertices (4,-7) and (4,3) and foci (4,-6) and (4,2)", options: ["25x² + 9y² + 200x + 36y + 211 = 0", "25x² + 9y² + 200x + 36y - 211 = 0", "25x² + 9y² - 200x + 36y + 211 = 0", "25x² + 9y² + 200x - 36y + 211 = 0"], answer: 2 },
+            { id: 69, section: "Ellipse", q: "Ellipse with center (-3,2), minor axis on y = 2, major = 8, minor = 4", options: ["16x² + 4y² + 96x + 16y + 96 = 0", "16x² + 4y² + 96x - 16y + 96 = 0", "16x² + 4y² + 96x - 16y - 96 = 0", "16x² + 4y² - 96x + 16y - 96 = 0"], answer: 1 },
+            // Hyperbola (70-106)
+            { id: 70, section: "Hyperbola", q: "Hyperbola 9x² - 16y² = 144. The coordinates of the foci will be", options: ["(±2, 0)", "(±3, 0)", "(±4, 0)", "(±5, 0)"], answer: 3 },
+            { id: 71, section: "Hyperbola", q: "Hyperbola 2x² - y² = 10. The distance between its foci will be", options: ["2√13", "2√15", "2√17", "2√19"], answer: 1 },
+            { id: 72, section: "Hyperbola", q: "Hyperbola 16x² - 25y² = 400. The length of the transverse axis will be", options: ["2", "4", "6", "10"], answer: 3 },
+            { id: 73, section: "Hyperbola", q: "Hyperbola y² - 3x² = 12. The length of conjugate axis will be", options: ["2", "4", "6", "8"], answer: 1 },
+            { id: 74, section: "Hyperbola", q: "Hyperbola 4x² - y² = 16. The coordinates of its vertices will be", options: ["(±1, 0)", "(±√2, 0)", "(±2, 0)", "(0, ±2)"], answer: 2 },
+            { id: 75, section: "Hyperbola", q: "Hyperbola 9y² - 16x² = 144. Distance between its vertices will be", options: ["2", "4", "6", "8"], answer: 3 },
+            { id: 76, section: "Hyperbola", q: "Hyperbola 9y² - 4x² = 36. Distance between its directrices will be", options: ["(4/5)√5", "(5/4)√5", "8/5", "8/√13"], answer: 0 },
+            { id: 77, section: "Hyperbola", q: "Hyperbola 3x² - 2y² = 12. The length of latera recta will be", options: ["3", "6", "9", "12"], answer: 1 },
+            { id: 78, section: "Hyperbola", q: "Hyperbola 7y² - 4x² = 28. The equation of its directrices will be", options: ["11y = ±4√11", "13y = ±4√13", "11x = ±4√11", "13x = ±4√13"], answer: 0 },
+            { id: 79, section: "Hyperbola", q: "Hyperbola 9x² - 16y² = 144. The equation of its asymptotes will be", options: ["y = ±(4/3)x", "y = ±(4/5)x", "x = ±(4/7)y", "x = ±(4/3)y"], answer: 0 },
+            { id: 80, section: "Hyperbola", q: "Hyperbola 25y² - 16x² = 400. The equation of its asymptotes will be", options: ["y = ±(4/3)x", "y = ±(4/7)x", "y = ±(4/5)x", "x = ±(4/3)y"], answer: 2 },
+            { id: 81, section: "Hyperbola", q: "The eccentricity of hyperbola is", options: ["e > 1", "e < 1", "e = 1", "e = 0"], answer: 0 },
+            { id: 82, section: "Hyperbola", q: "Which statement is WRONG for a hyperbola?", options: ["c = 0", "c ≠ 0", "b² = a²(e²-1)", "b² = c² - a²"], answer: 0 },
+            { id: 83, section: "Hyperbola", q: "In case of hyperbola which of the following relation is correct?", options: ["a = c", "a > c", "a < c", "Both A & B"], answer: 2 },
+            { id: 84, section: "Hyperbola", q: "Coordinates of foci of x²/9 - y²/16 = 1", options: ["(±5, 0)", "(±2, 0)", "(±6, 0)", "(±3, 0)"], answer: 0 },
+            { id: 85, section: "Hyperbola", q: "-9x² + 16y² - 72x - 96y - 144 = 0. The coordinates of its vertices will be", options: ["(-4, 0), (-4, 6)", "(-4, 1), (-4, 7)", "(-4, -2), (-4, 8)", "(-4, -4), (-4, 10)"], answer: 0 },
+            { id: 86, section: "Hyperbola", q: "x² - y² - 4x + 8y - 21 = 0. The equation of asymptotes will be", options: ["x + y = 6, x - y + 2 = 0", "x + y = 2, y = x - 6", "y = x - 2, y = -x + 2", "x = 6 + y, x = -2 + y"], answer: 0 },
+            { id: 87, section: "Hyperbola", q: "4y² - x² + 40y - 4x = -60. The equation of asymptotes will be", options: ["2y = x + 8, 2y = -x + 12", "2y = x - 8, 2y = -x + 12", "2y = x - 8, 2y = -x - 12", "2y = x + 8, 2y = -x - 12"], answer: 2 },
+            { id: 88, section: "Hyperbola", q: "16(x+1)² - 8(y-3)² = 16. The equation of its directrices will be", options: ["y - 3 = ±1", "y - 3 = ±1/2", "y - 3 = ±1/√2", "x + 1 = ±1/√3"], answer: 3 },
+            { id: 89, section: "Hyperbola", q: "(y+3)² - 9(x+2)² = 36. The coordinates of its foci will be", options: ["(-2, -3 ± 2√10)", "(-2, -3 ± √10)", "(-2, ±2√10, -3)", "(-2, ±√10, -3)"], answer: 0 },
+            { id: 90, section: "Hyperbola", q: "16x² - y² - 32x - 6y = 57. The length of their latera recta will be", options: ["8", "16", "32", "64"], answer: 2 },
+            { id: 91, section: "Hyperbola", q: "Centre of the hyperbola 25x² - 150x - 9y² + 72y + 306 = 0 is", options: ["(6, 4)", "(5, 3)", "(7, 5)", "(3, 4)"], answer: 3 },
+            { id: 92, section: "Hyperbola", q: "Eccentricity of the hyperbola 9x² + 36x - 4y² + 8y - 4 = 0 is", options: ["√3/2", "√13/2", "√5/2", "√9/2"], answer: 1 },
+            { id: 93, section: "Hyperbola", q: "Hyperbola with center at origin, transverse axis along y-axis, transverse = 12, conjugate = 20", options: ["25x² - 9y² = 900", "25y² - 9x² = 900", "25x² - 3y² = 75", "25x² - 4y² = 100"], answer: 1 },
+            { id: 94, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along y-axis, transverse = 6, distance of foci = 5", options: ["16y² - 9x² = 144", "16x² - 9y² = 144", "16y² - 5x² = 80", "16x² - 5y² = 80"], answer: 0 },
+            { id: 95, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along x-axis, transverse = 50, latus recta = 18", options: ["9x² - 25y² = 5625", "3x² - 25y² = 5625", "9y² - 25x² = 5625", "3y² - 25x² = 5625"], answer: 0 },
+            { id: 96, section: "Hyperbola", q: "Rectangular hyperbola with foci (±2√2, 0)", options: ["x² - y² = 2", "x² - y² = 2√2", "x² - y² = 4", "xy = 1"], answer: 2 },
+            { id: 97, section: "Hyperbola", q: "Hyperbola with e = √2, distance of focus from directrix = 1/√2", options: ["x² - y² = 0", "x² - y² = 1", "x² - y² = 2", "x² - y² = 4"], answer: 1 },
+            { id: 98, section: "Hyperbola", q: "Rectangular hyperbola with latus rectum = 10", options: ["x² - y² = 1", "x² - y² = 2", "x² - y² = 5", "x² - y² = 25"], answer: 3 },
+            { id: 99, section: "Hyperbola", q: "In a rectangular hyperbola, ratio of latus rectum to major axis is", options: ["1 : 3", "1 : 2", "1 : 1", "2 : 1"], answer: 2 },
+            { id: 100, section: "Hyperbola", q: "Hyperbola with center at origin, focus (8,0), directrix x = 4", options: ["x² - y² = 4", "x² - y² = 1", "x² - y² = 16", "x² - y² = 32"], answer: 3 },
+            { id: 101, section: "Hyperbola", q: "Hyperbola with center at origin, e = 3, vertex (0,5)", options: ["6x² - 4y² = 4", "8y² - x² = 200", "3y² - x² = 6", "6y² - 8x² = 3"], answer: 1 },
+            { id: 102, section: "Hyperbola", q: "Hyperbola, center at origin, latus rectum = 64/3, transverse axis along x-axis, e = 5/3", options: ["16x² - 9y² = 576", "16x² - 4y² = 24", "6x² - 9y² = 224", "6x² - 4y² = 4"], answer: 0 },
+            { id: 103, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along y-axis, conjugate = 14, distance between foci = 20√2", options: ["y²/150 - x²/49 = 1", "y²/151 - x²/49 = 1", "x²/151 - y²/49 = 1", "x²/150 - y²/49 = 1"], answer: 0 },
+            { id: 104, section: "Hyperbola", q: "Hyperbola, transverse axis on x = 2, transverse = 4, conjugate = 2 along y = 3", options: ["4x² - y² - 16x - 6y = -11", "4x² - y² + 16x + 6y = -11", "4x² - y² + 16x - 6y = -11", "4x² - y² - 16x + 6y = -11"], answer: 0 },
+            { id: 105, section: "Hyperbola", q: "Hyperbola with center (-1,3), e = √3, directrix x - 3 = 1/√3", options: ["2(x+1)² - (y-3)² = 2", "2(x+1)² - (y-3)² = 4", "2(x+1)² - 3(y-3)² = 6", "2(x+1)² - 4(y-3)² = 4"], answer: 0 },
+            { id: 106, section: "Hyperbola", q: "Hyperbola with center (2,4), foci (2±√13, 4), vertices (2±3, 4)", options: ["9(y-4)² - 4(x-2)² = 36", "9(y-4)² - 2(x-2)² = 36", "4(x-4)² - 9(y-2)² = 36", "9(x-2)² - 4(y-4)² = 36"], answer: 3 },
+        ];
+
+        const SECTIONS = ["All", "Parabola", "Ellipse", "Hyperbola"];
+        const LABELS = ["A", "B", "C", "D"];
+
+        const sectionColors = {
+            Parabola: { bg: "#1a1a2e", accent: "#e94560", light: "#ff6b8a", dim: "#2d2d4e" },
+            Ellipse: { bg: "#0f2027", accent: "#00b4d8", light: "#48cae4", dim: "#1a3a4a" },
+            Hyperbola: { bg: "#1a2a1a", accent: "#52b788", light: "#74c69d", dim: "#1e3a2a" },
+        };
+        const defaultColors = { bg: "#1a1a2e", accent: "#7c3aed", light: "#a78bfa", dim: "#2d2040" };
+
+        function getColors(section) {
+            return sectionColors[section] || defaultColors;
+        }
+
+        const { useState, useEffect } = React;
+
+        function PasswordGate({ onUnlock }) {
+            const [input, setInput] = useState("");
+            const [error, setError] = useState(false);
+            const [shake, setShake] = useState(false);
+
+            function handleSubmit() {
+                if (input === CORRECT_PASSWORD) {
+                    onUnlock();
+                } else {
+                    setError(true);
+                    setShake(true);
+                    setTimeout(() => setShake(false), 500);
+                }
+            }
+
+            const containerStyle = {
+                minHeight: "100vh",
+                background: "linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "24px",
+                fontFamily: "'Segoe UI', system-ui, sans-serif",
+            };
+
+            const cardStyle = {
+                width: "100%",
+                maxWidth: "380px",
+                background: "#2d2d4ecc",
+                border: "1px solid #7c3aed44",
+                borderRadius: "20px",
+                padding: "36px 28px",
+                animation: shake ? "shake 0.4s ease" : "none",
+            };
+
+            return React.createElement('div', { style: containerStyle },
+                React.createElement('div', { style: cardStyle },
+                    React.createElement('div', { style: { textAlign: "center", marginBottom: "28px" } },
+                        React.createElement('div', { style: { fontSize: "36px", marginBottom: "12px" } }, "🔐"),
+                        React.createElement('p', { style: { fontSize: "20px", fontWeight: "700", color: "#a78bfa", margin: "0 0 6px" } }, "Conic Sections Quiz"),
+                        React.createElement('p', { style: { fontSize: "13px", color: "#888", margin: 0 } }, "Enter password to continue")
+                    ),
+                    React.createElement('input', {
+                        type: "password",
+                        value: input,
+                        onChange: e => { setInput(e.target.value);
+                            setError(false); },
+                        onKeyDown: e => e.key === "Enter" && handleSubmit(),
+                        placeholder: "Password",
+                        style: {
+                            width: "100%",
+                            padding: "12px 16px",
+                            borderRadius: "10px",
+                            border: `1px solid ${error ? "#e94560" : "#444"}`,
+                            background: "#1a1a2e",
+                            color: "#fff",
+                            fontSize: "15px",
+                            outline: "none",
+                            boxSizing: "border-box",
+                            marginBottom: "8px",
+                        },
+                        autoFocus: true
+                    }),
+                    error && React.createElement('p', { style: { color: "#e94560", fontSize: "13px", margin: "0 0 10px" } }, "Incorrect password. Try again."),
+                    React.createElement('button', {
+                        onClick: handleSubmit,
+                        style: {
+                            width: "100%",
+                            padding: "13px",
+                            borderRadius: "10px",
+                            background: "#7c3aed",
+                            color: "#fff",
+                            border: "none",
+                            fontSize: "15px",
+                            fontWeight: "600",
+                            cursor: "pointer",
+                            marginTop: "6px",
+                        }
+                    }, "Unlock →")
+                )
+            );
+        }
+
+        function Quiz() {
+            const [activeSection, setActiveSection] = useState("All");
+            const [mode, setMode] = useState("menu");
+            const [filtered, setFiltered] = useState([]);
+            const [shuffled, setShuffled] = useState([]);
+            const [current, setCurrent] = useState(0);
+            const [selected, setSelected] = useState(null);
+            const [answers, setAnswers] = useState({});
+            const [revealed, setRevealed] = useState(false);
+            const [reviewIdx, setReviewIdx] = useState(0);
+
+            useEffect(() => {
+                const f = activeSection === "All" ? questions : questions.filter(q => q.section === activeSection);
+                setFiltered(f);
+            }, [activeSection]);
+
+            function startQuiz() {
+                const f = activeSection === "All" ? questions : questions.filter(q => q.section === activeSection);
+                const s = [...f].sort(() => Math.random() - 0.5);
+                setShuffled(s);
+                setCurrent(0);
+                setSelected(null);
+                setAnswers({});
+                setRevealed(false);
+                setMode("quiz");
+            }
+
+            function handleSelect(idx) {
+                if (revealed) return;
+                setSelected(idx);
+                setRevealed(true);
+                setAnswers(prev => ({ ...prev, [shuffled[current].id]: idx }));
+            }
+
+            function nextQ() {
+                if (current < shuffled.length - 1) {
+                    setCurrent(c => c + 1);
+                    setSelected(null);
+                    setRevealed(false);
+                } else {
+                    setMode("results");
+                }
+            }
+
+            function startReview() {
+                setReviewIdx(0);
+                setMode("review");
+            }
+
+            const q = shuffled[current];
+            const rq = shuffled[reviewIdx];
+            const correctCount = shuffled.filter(q => answers[q.id] === q.answer).length;
+            const pct = shuffled.length ? Math.round((correctCount / shuffled.length) * 100) : 0;
+            const curSection = mode === "quiz" && q ? q.section : mode === "review" && rq ? rq.section : activeSection;
+            const colors = curSection !== "All" ? getColors(curSection) : defaultColors;
+
+            const S = {
+                app: { minHeight: "100vh", background: `linear-gradient(135deg, ${colors.bg} 0%, #0d0d1a 100%)`, color: "#f0f0f0", fontFamily: "'Segoe UI', system-ui, sans-serif", transition: "background 0.4s ease" },
+                header: { padding: "20px 24px 16px", borderBottom: `1px solid ${colors.accent}33`, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" },
+                title: { fontSize: "clamp(16px,4vw,22px)", fontWeight: "700", color: colors.accent, margin: 0 },
+                subtitle: { fontSize: "12px", color: "#aaa", margin: 0 },
+                body: { padding: "24px", maxWidth: "700px", margin: "0 auto" },
+                card: { background: `${colors.dim}cc`, border: `1px solid ${colors.accent}44`, borderRadius: "16px", padding: "28px", marginBottom: "20px" },
+                badge: { display: "inline-block", padding: "3px 12px", borderRadius: "12px", background: `${colors.accent}22`, color: colors.light, fontSize: "11px", fontWeight: "600", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "12px" },
+                qnum: { fontSize: "12px", color: "#888", marginBottom: "6px" },
+                qtext: { fontSize: "clamp(14px,3vw,16px)", lineHeight: "1.6", color: "#eee", marginBottom: "20px" },
+                progress: { height: "4px", background: "#333", borderRadius: "2px", marginBottom: "20px" },
+                btn: { width: "100%", padding: "12px 28px", borderRadius: "10px", background: colors.accent, color: "#fff", border: "none", fontSize: "15px", fontWeight: "600", cursor: "pointer", marginTop: "8px" },
+                statRow: { display: "flex", gap: "16px", marginBottom: "20px", flexWrap: "wrap" },
+                stat: { flex: "1", minWidth: "100px", background: `${colors.dim}cc`, border: `1px solid ${colors.accent}44`, borderRadius: "12px", padding: "16px", textAlign: "center" },
+                navRow: { display: "flex", gap: "10px", marginTop: "12px" },
+            };
+
+            function optStyle(idx, correct, sel, rev) {
+                let bg = `${colors.dim}88`,
+                    border = "#444",
+                    col = "#ddd";
+                if (rev) {
+                    if (idx === correct) { bg = "#1a4a2a";
+                        border = "#52b788";
+                        col = "#74c69d"; } else if (idx === sel && idx !== correct) { bg = "#4a1a1a";
+                        border = "#e94560";
+                        col = "#ff6b8a"; }
+                } else if (idx === sel) { bg = `${colors.accent}33`;
+                    border = colors.accent;
+                    col = "#fff"; }
+                return { width: "100%", display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 16px", marginBottom: "10px", borderRadius: "10px", border: `1px solid ${border}`, background: bg, color: col, cursor: rev ? "default" : "pointer", textAlign: "left", fontSize: "clamp(13px,2.5vw,14px)", lineHeight: "1.5", transition: "all 0.2s" };
+            }
+
+            function lblStyle(idx, correct, sel, rev) {
+                return { minWidth: "26px", height: "26px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700", fontSize: "13px", background: rev && idx === correct ? "#52b788" : rev && idx === sel && idx !== correct ? "#e94560" : !rev && idx === sel ? colors.accent : "#333", color: "#fff" };
+            }
+
+            function navBtn(disabled, onClick, label) {
+                return React.createElement('button', {
+                    onClick: onClick,
+                    style: { flex: 1, padding: "11px", borderRadius: "10px", background: disabled ? "#222" : colors.dim, color: disabled ? "#555" : "#ddd", border: `1px solid ${disabled ? "#333" : colors.accent + "44"}`, cursor: disabled ? "default" : "pointer", fontSize: "14px", fontWeight: "500" }
+                }, label);
+            }
+
+            if (mode === "menu") {
+                return React.createElement('div', { style: S.app },
+                    React.createElement('div', { style: S.header },
+                        React.createElement('div', null,
+                            React.createElement('p', { style: S.title }, "Conic Sections Quiz"),
+                            React.createElement('p', { style: S.subtitle }, "Parabola · Ellipse · Hyperbola")
+                        ),
+                        React.createElement('div', { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
+                            SECTIONS.map(s =>
+                                React.createElement('button', {
+                                    key: s,
+                                    onClick: () => setActiveSection(s),
+                                    style: { padding: "6px 14px", borderRadius: "20px", border: `1px solid ${activeSection === s ? colors.accent : "#444"}`, background: activeSection === s ? colors.accent : "transparent", color: activeSection === s ? "#fff" : "#aaa", cursor: "pointer", fontSize: "13px", fontWeight: activeSection === s ? "600" : "400" }
+                                }, s)
+                            )
+                        )
+                    ),
+                    React.createElement('div', { style: S.body },
+                        React.createElement('div', { style: S.card },
+                            React.createElement('span', { style: S.badge }, activeSection === "All" ? "Full Test" : activeSection),
+                            React.createElement('p', { style: { fontSize: "22px", fontWeight: "700", margin: "0 0 8px", color: "#fff" } }, activeSection === "All" ? "Complete Conic Sections" : `${activeSection} Section`),
+                            React.createElement('p', { style: { color: "#aaa", fontSize: "14px", margin: "0 0 20px" } }, activeSection === "All" ? `${questions.length} questions covering all three conic sections` : `${filtered.length} questions on ${activeSection}`),
+                            activeSection === "All" && React.createElement('div', { style: S.statRow },
+                                [
+                                    ["Parabola", 29],
+                                    ["Ellipse", 40],
+                                    ["Hyperbola", 37]
+                                ].map(([sec, cnt]) =>
+                                    React.createElement('div', { key: sec, style: S.stat },
+                                        React.createElement('div', { style: { fontSize: "28px", fontWeight: "700", color: getColors(sec).accent } }, cnt),
+                                        React.createElement('div', { style: { fontSize: "12px", color: "#888", marginTop: "4px" } }, sec)
+                                    )
+                                )
+                            ),
+                            React.createElement('button', { style: { ...S.btn, marginTop: "0" }, onClick: startQuiz }, "Start Quiz →")
+                        ),
+                        React.createElement('div', { style: { display: "flex", gap: "12px", flexWrap: "wrap" } },
+                            ["Parabola", "Ellipse", "Hyperbola"].map(sec => {
+                                const c = getColors(sec);
+                                return React.createElement('div', {
+                                    key: sec,
+                                    onClick: () => setActiveSection(sec),
+                                    style: { flex: "1", minWidth: "140px", background: `${c.dim}cc`, border: `1px solid ${c.accent}44`, borderRadius: "12px", padding: "16px", cursor: "pointer" }
+                                },
+                                    React.createElement('div', { style: { fontSize: "13px", fontWeight: "700", color: c.accent, marginBottom: "4px" } }, sec),
+                                    React.createElement('div', { style: { fontSize: "12px", color: "#888" } }, sec === "Parabola" ? 29 : sec === "Ellipse" ? 40 : 37, " questions")
+                                );
+                            })
+                        )
+                    )
+                );
+            }
+
+            if (mode === "quiz" && q) {
+                return React.createElement('div', { style: S.app },
+                    React.createElement('div', { style: S.header },
+                        React.createElement('button', { onClick: () => setMode("menu"), style: { background: "none", border: "none", color: "#888", cursor: "pointer", fontSize: "13px" } }, "← Back"),
+                        React.createElement('span', { style: { fontSize: "13px", color: "#888" } }, current + 1, " / ", shuffled.length)
+                    ),
+                    React.createElement('div', { style: S.body },
+                        React.createElement('div', { style: S.progress },
+                            React.createElement('div', { style: { height: "100%", background: colors.accent, borderRadius: "2px", width: `${((current + 1) / shuffled.length) * 100}%`, transition: "width 0.3s" } })
+                        ),
+                        React.createElement('div', { style: S.card },
+                            React.createElement('span', { style: S.badge }, q.section),
+                            React.createElement('p', { style: S.qnum }, "Q", q.id),
+                            React.createElement('p', { style: S.qtext }, q.q),
+                            q.options.map((opt, idx) =>
+                                React.createElement('button', {
+                                    key: idx,
+                                    style: optStyle(idx, q.answer, selected, revealed),
+                                    onClick: () => handleSelect(idx)
+                                },
+                                    React.createElement('span', { style: lblStyle(idx, q.answer, selected, revealed) }, LABELS[idx]),
+                                    React.createElement('span', null, opt)
+                                )
+                            ),
+                            revealed && React.createElement('button', { style: S.btn, onClick: nextQ }, current < shuffled.length - 1 ? "Next Question →" : "See Results →")
+                        )
+                    )
+                );
+            }
+
+            if (mode === "results") {
+                const bySection = {};
+                shuffled.forEach(q => {
+                    if (!bySection[q.section]) bySection[q.section] = { total: 0, correct: 0 };
+                    bySection[q.section].total++;
+                    if (answers[q.id] === q.answer) bySection[q.section].correct++;
+                });
+                return React.createElement('div', { style: S.app },
+                    React.createElement('div', { style: S.header },
+                        React.createElement('p', { style: S.title }, "Results"),
+                        React.createElement('button', { onClick: () => setMode("menu"), style: { background: "none", border: "none", color: "#888", cursor: "pointer" } }, "← Menu")
+                    ),
+                    React.createElement('div', { style: S.body },
+                        React.createElement('div', { style: S.card },
+                            React.createElement('p', { style: { fontSize: "40px", fontWeight: "800", color: pct >= 70 ? "#52b788" : pct >= 50 ? "#f4a261" : "#e94560", margin: "0 0 4px" } }, pct, "%"),
+                            React.createElement('p', { style: { color: "#aaa", margin: "0 0 20px" } }, correctCount, " out of ", shuffled.length, " correct"),
+                            React.createElement('div', { style: S.statRow },
+                                Object.entries(bySection).map(([sec, d]) => {
+                                    const c = getColors(sec);
+                                    return React.createElement('div', { key: sec, style: { ...S.stat, borderColor: `${c.accent}44` } },
+                                        React.createElement('div', { style: { fontSize: "28px", fontWeight: "700", color: c.accent } }, Math.round((d.correct / d.total) * 100), "%"),
+                                        React.createElement('div', { style: { fontSize: "12px", color: "#888" } }, sec),
+                                        React.createElement('div', { style: { fontSize: "11px", color: "#666", marginTop: "2px" } }, d.correct, "/", d.total)
+                                    );
+                                })
+                            )
+                        ),
+                        React.createElement('div', { style: { display: "flex", gap: "10px" } },
+                            React.createElement('button', { style: { ...S.btn, flex: 1, marginTop: 0 }, onClick: startReview }, "Review Answers"),
+                            React.createElement('button', { style: { ...S.btn, flex: 1, marginTop: 0, background: "#333" }, onClick: startQuiz }, "Retry")
+                        )
+                    )
+                );
+            }
+
+            if (mode === "review" && rq) {
+                const userAns = answers[rq.id];
+                const isCorrect = userAns === rq.answer;
+                return React.createElement('div', { style: S.app },
+                    React.createElement('div', { style: S.header },
+                        React.createElement('button', { onClick: () => setMode("results"), style: { background: "none", border: "none", color: "#888", cursor: "pointer", fontSize: "13px" } }, "← Results"),
+                        React.createElement('span', { style: { fontSize: "13px", color: "#888" } }, reviewIdx + 1, " / ", shuffled.length)
+                    ),
+                    React.createElement('div', { style: S.body },
+                        React.createElement('div', { style: S.progress },
+                            React.createElement('div', { style: { height: "100%", background: colors.accent, borderRadius: "2px", width: `${((reviewIdx + 1) / shuffled.length) * 100}%`, transition: "width 0.3s" } })
+                        ),
+                        React.createElement('div', { style: S.card },
+                            React.createElement('div', { style: { display: "flex", gap: "10px", marginBottom: "12px", alignItems: "center" } },
+                                React.createElement('span', { style: S.badge }, rq.section),
+                                React.createElement('span', { style: { fontSize: "12px", padding: "3px 10px", borderRadius: "12px", background: isCorrect ? "#1a4a2a" : "#4a1a1a", color: isCorrect ? "#52b788" : "#e94560", fontWeight: "600" } }, isCorrect ? "✓ Correct" : "✗ Incorrect")
+                            ),
+                            React.createElement('p', { style: S.qnum }, "Q", rq.id),
+                            React.createElement('p', { style: S.qtext }, rq.q),
+                            rq.options.map((opt, idx) =>
+                                React.createElement('div', { key: idx, style: optStyle(idx, rq.answer, userAns, true) },
+                                    React.createElement('span', { style: lblStyle(idx, rq.answer, userAns, true) }, LABELS[idx]),
+                                    React.createElement('span', null, opt)
+                                )
+                            )
+                        ),
+                        React.createElement('div', { style: S.navRow },
+                            navBtn(reviewIdx === 0, () => reviewIdx > 0 && setReviewIdx(i => i - 1), "← Prev"),
+                            navBtn(reviewIdx === shuffled.length - 1, () => reviewIdx < shuffled.length - 1 && setReviewIdx(i => i + 1), "Next →")
+                        )
+                    )
+                );
+            }
+
+            return null;
+        }
+
+        function App() {
+            const [unlocked, setUnlocked] = useState(false);
+            if (!unlocked) return React.createElement(PasswordGate, { onUnlock: () => setUnlocked(true) });
+            return React.createElement(Quiz, null);
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App, null));
+    </script>
+</body>
+</html>
