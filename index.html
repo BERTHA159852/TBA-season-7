@@ -1,531 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Conic Sections Quiz</title>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: #0d0d1a;
-        }
-        #root {
-            min-height: 100vh;
-        }
-        @keyframes shake {
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-            20% {
-                transform: translateX(-8px);
-            }
-            60% {
-                transform: translateX(8px);
-            }
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1a1a2e;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #7c3aed44;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #7c3aed66;
-        }
-    </style>
-</head>
-<body>
-    <div id="root"></div>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheBlackArmy · Pocket Ant · Season 7</title>
+<style>
 
-    <script>
-        const CORRECT_PASSWORD = "Percentsquid@fgh591616";
+:root{--bg:#070907;--s1:#0e120e;--s2:#151b15;--line:#233023;--tx:#ffffff;--mu:#b4c0b4;--g:#39ff4a;--g2:#1c9a2a;--gold:#d9b65e;--paper:#f5f1e4;--ink:#1a1a14;--stone:#232823;--r:12px;
+--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em;margin:0}
+h2{font-size:1.6rem;margin-bottom:6px}h3{font-size:1.1rem}
+.sub{color:var(--mu);margin:0 0 18px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+header.top{padding:22px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:57px;image-rendering:pixelated}
+.brand small{display:block;color:var(--mu);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.brand h1{font-size:1.5rem}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:.78rem;color:var(--mu)}
+.sw i{display:block;height:48px}.sw span{display:block;padding:7px 9px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;color:var(--bg);background:var(--g);border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g2)}
+.btn:focus-visible,a:focus-visible,.chip:focus-visible,.num:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.badge{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;font:inherit;font-size:.85rem;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.chip.on{border-color:var(--g);color:var(--g)}
+.chip .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#000;border:1px solid var(--g2);color:var(--tx);padding:5px 10px;border-radius:8px;font-size:.78rem;z-index:5;pointer-events:none}
+.chip:hover .tip,.chip.show .tip{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:759px){.grid2{grid-template-columns:1fr}}
+/* chat */
+.phone{max-width:380px;margin:0 auto;background:#0b0f0b;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chath{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--s1)}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--g2)}
+.chath b{display:block;line-height:1.2}.chath small{color:var(--mu);font-size:.74rem}
+.msgs{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:230px}
+.m{max-width:80%;padding:9px 13px;border-radius:18px;font-size:.93rem;animation:in .3s ease both}
+.m.them{background:var(--s2);border-bottom-left-radius:5px;align-self:flex-start}
+.m.me{background:var(--g2);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.typing{align-self:flex-start;background:var(--s2);border-radius:18px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:b 1.1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.choices{display:flex;flex-direction:column;gap:8px;padding:12px 14px 16px;border-top:1px solid var(--line)}
+.choices button{font:inherit;text-align:left;color:#fff;background:transparent;border:1px solid var(--g2);border-radius:18px;padding:10px 14px;cursor:pointer}
+.choices button:hover{background:rgba(57,255,74,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+/* table */
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;text-align:left;color:var(--mu);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--s2)}
+@media(max-width:759px){thead{display:none}tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+td{border:0;padding:2px 8px}td:first-child{grid-column:1/-1;font-weight:600}td.n{text-align:left}td[data-l]::before{content:attr(data-l)": ";color:var(--mu);font-size:.78rem}}
+input[type=search]{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;width:100%;max-width:300px}
+.num{cursor:pointer;border-bottom:1px dotted var(--mu)}
+.chart{width:100%;height:auto}
+.chart text{fill:var(--mu);font-size:11px;font-family:var(--sans)}.chart rect{fill:var(--g2);cursor:pointer}.chart rect:hover,.chart rect.on{fill:var(--g)}
+.read{color:var(--g);min-height:1.6em;margin:6px 0 0}
+/* honor + tomb */
+.honor{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:30px 18px;text-align:center;border:1px solid var(--gold)}
+.honor h3{font-size:1.5rem;color:#6b5420}.honor p{margin:6px 0 0}
+.honor .names{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-family:var(--serif)}
+.tomb{background:linear-gradient(#2d332d,#1b201b);border:1px solid #3a423a;border-radius:90px 90px 8px 8px;padding:32px 18px 20px;text-align:center}
+.tomb h3{margin-bottom:2px}.tomb .rk{color:var(--gold);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.tomb .tm{color:var(--mu);font-size:.85rem}.tomb em{display:block;margin-top:12px;font-family:var(--serif);color:#c9d2c9}
+footer{padding:30px 0 10px;color:var(--mu);opacity:.6;font-size:.8rem;text-align:center;border-top:1px solid var(--line)}
+/* transition demo */
 
-        const questions = [
-            // Parabola (1-29)
-            { id: 1, section: "Parabola", q: "For the parabola y² = 4x; equation of axis and coordinates of the vertex will be", options: ["x = 0; (0,0)", "y = 0; (0,0)", "y = x; (2,0)", "y = x; (0,2)"], answer: 1 },
-            { id: 2, section: "Parabola", q: "For the parabola y² = 16x; focus and equation of directrix will be", options: ["(4,0); x = 4", "(-4,0); x = -4", "(4,0); x = -4", "(4,0); y = -4"], answer: 2 },
-            { id: 3, section: "Parabola", q: "The coordinates of the Latus Rectum of the parabola x² = -4y are", options: ["(±2, -1)", "(±1, 2)", "(3, ±2)", "None"], answer: 0 },
-            { id: 4, section: "Parabola", q: "The equation of directrix and equation of axis of x² = -4y is", options: ["y = 0, x = 0", "y = -1, x = 0", "y = 1, x = 1", "y = 1, x = 0"], answer: 3 },
-            { id: 5, section: "Parabola", q: "The focus and vertex of the parabola y² = -12x are at", options: ["(-3,0), (0,0)", "(3,0), (0,0)", "(2√3, 0), (0,0)", "(-2√3, 0), (0,0)"], answer: 0 },
-            { id: 6, section: "Parabola", q: "The length and equation of the Latus Rectum of the parabola x² = 10y is", options: ["10; x = 5/2", "10; y = -5/2", "10; x = -5/2", "10; y = 5/2"], answer: 3 },
-            { id: 7, section: "Parabola", q: "The focus of the curve y² - 8x - 6y - 23 = 0 is at", options: ["(+2, 3)", "(2, -3)", "(-2, 3)", "(-2, -3)"], answer: 0 },
-            { id: 8, section: "Parabola", q: "The vertex of curve y² - 8x - 6y - 23 = 0 is at", options: ["(+2, 3)", "(4, 3)", "(4, -3)", "(-4, 3)"], answer: 2 },
-            { id: 9, section: "Parabola", q: "The equation and length of the Latus Rectum of y² - 8x - 6y - 23 = 0 is", options: ["x = 2; 8", "x = -2; 8", "y = 2; 8", "y = -2; 8"], answer: 0 },
-            { id: 10, section: "Parabola", q: "The equation of directrix of the parabola y² - 6y - 6x + 21 = 0 is", options: ["2x = 1", "3x = 1", "-2x = 1", "-3x = 1"], answer: 0 },
-            { id: 11, section: "Parabola", q: "The equation of the Latus Rectum of parabola x = y² - 4y + 2 is", options: ["4x = 7", "4y = 7", "4x = -7", "4y = -7"], answer: 0 },
-            { id: 12, section: "Parabola", q: "The length and equation of the Latus Rectum of y² - 6y - 6x + 21 = 0 is", options: ["x = -7/2; 12", "y = -7/2; 12", "x = 7/4; 12", "None of these"], answer: 0 },
-            { id: 13, section: "Parabola", q: "The ends of the Latus Rectum of the parabola x = y² - 4y + 2 are", options: ["(-7/4, 5/2), (-7/4, 3/2)", "(-7/4, 5/4), (-7/4, 3/4)", "(-7/4, -5/2), (-7/4, -3/2)", "(-7/4, -5/4), (-7/4, -3/4)"], answer: 0 },
-            { id: 14, section: "Parabola", q: "Equation of parabola with vertex (0,0) and focus (3,0) is", options: ["y² = 8x", "y² = 6x", "y² = 4x", "y² = 12x"], answer: 3 },
-            { id: 15, section: "Parabola", q: "The equation of parabola with focus (-2,0) and directrix x - 2 = 0 is", options: ["y² = 10x", "y² = 12x", "y² = -8x", "x² = 12y"], answer: 2 },
-            { id: 16, section: "Parabola", q: "The equation of parabola with vertex (3,2) and the ends of focal chord are (5,6) and (5,-2)", options: ["y² - 12x + 28 = 0", "y² + 12x - 28 = 0", "y² = -8x", "y² - 4y - 8x = -28"], answer: 3 },
-            { id: 17, section: "Parabola", q: "The equation of parabola with focus (-5,3) and directrix y = 7 is", options: ["x² - 10x + 65 = 0", "x² + 10x + 8y - 15 = 0", "x² - 10x - 8y + 65 = 0", "x² + 10x - 8y = 0"], answer: 2 },
-            { id: 18, section: "Parabola", q: "The graph of (x-2)² = 4y has", options: ["vertex at (4,2)", "focus at (2,0)", "directrix equation y = -1", "latus rectum = 2"], answer: 2 },
-            { id: 19, section: "Parabola", q: "Find the equation of the parabola symmetric about the y-axis, vertex at origin, passing through (5, 2)", options: ["x² = 25y", "x² = -25y", "y² = 25x", "None of these"], answer: 0 },
-            { id: 20, section: "Parabola", q: "Parabola with vertex at origin, directrix y = -3, axis on x or y axis", options: ["x² = 6y", "x² = 12y", "y² = 12x", "Both A & B"], answer: 1 },
-            { id: 21, section: "Parabola", q: "A parabola has focus at (2,2) and directrix y = -4. Its equation will be", options: ["x² + 4x + 12y - 8 = 0", "x² - 4x + 12y - 8 = 0", "x² + 4x - 12y - 8 = 0", "x² - 4x - 12y - 8 = 0"], answer: 1 },
-            { id: 22, section: "Parabola", q: "Equation for parabola with vertex at (1,2) and focus at (4,2)", options: ["y² + 4y + 12x + 16 = 0", "y² + 4y - 12x + 16 = 0", "y² - 4y + 12x + 16 = 0", "None of these"], answer: 1 },
-            { id: 23, section: "Parabola", q: "Equation for parabola with vertex (1,1) and directrix y = -2", options: ["(x-1)² = 12(y-1)", "(x+1)² = 12(y+1)", "(x-1)² = 4(y-1)", "(x-1)² = -12(y-1)"], answer: 0 },
-            { id: 24, section: "Parabola", q: "Equation of parabola with focus (0,-3) and directrix y = 3", options: ["x² = 12y", "x² = -12y", "x² = 4y", "x² = -4y"], answer: 1 },
-            { id: 25, section: "Parabola", q: "Equation of parabola with axis at y = 0 and passing through (3,2)", options: ["y² = 5(x - 19/5)", "y² = 5(x - 17/5)", "y² = -5(x - 19/5)", "y² = -5(x - 17/5)"], answer: 0 },
-            { id: 26, section: "Parabola", q: "Parabola with vertex (2,3), ends of latus rectum (7/2, 0) & (7/2, 6)", options: ["(y-3)² = 6(x-2)", "(y+3)² = 6(x+2)", "(x-3)² = 6(y-2)", "(x+3)² = 6(y+2)"], answer: 0 },
-            { id: 27, section: "Parabola", q: "Eccentricity of a parabola is:", options: ["1", "> 1", "< 1", "< 0"], answer: 0 },
-            { id: 28, section: "Parabola", q: "Parabola with axis on x or y-axis, vertex at origin, directrix x = 6", options: ["y² = 12x", "y² = -12x", "y² = 24x", "y² = -24x"], answer: 3 },
-            { id: 29, section: "Parabola", q: "A parabola has its axis at y-axis and passes through (4, 2). Its equation will be", options: ["x² = 8y", "x² = -8y", "x² = 2y", "x² = -2y"], answer: 0 },
-            // Ellipse (30-69)
-            { id: 30, section: "Ellipse", q: "Ellipse 9x² + 16y² = 144. Coordinates of its focus will be", options: ["(±√5, 0)", "(±√7, 0)", "(0, ±√10)", "(0, ±√5)"], answer: 0 },
-            { id: 31, section: "Ellipse", q: "Ellipse 2x² + y² = 10. Coordinates of its vertex will be", options: ["(±√10, 0)", "(±√5, 0)", "(0, ±√10)", "(0, ±√5)"], answer: 2 },
-            { id: 32, section: "Ellipse", q: "Ellipse x² + 4y² = 4. Length of its major & minor axis will be", options: ["4 & 2", "4 & 3", "8 & 4", "6 & 3"], answer: 0 },
-            { id: 33, section: "Ellipse", q: "Ellipse 4x² + 25y² = 100. The distance between the foci will be", options: ["2√19", "√19", "√21", "2√21"], answer: 3 },
-            { id: 34, section: "Ellipse", q: "Ellipse x² + 9y² = 9. The length of the latera recta will be", options: ["1/6", "1/3", "2/3", "1/2"], answer: 2 },
-            { id: 35, section: "Ellipse", q: "Ellipse 25x² + 4y² = 100. The end points of its minor axis will be", options: ["(0, ±2)", "(±2, 0)", "(±3, 0)", "(0, ±3)"], answer: 1 },
-            { id: 36, section: "Ellipse", q: "Ellipse 4x² + 7y² = 28. The endpoints of its major axis will be", options: ["(±√7, 0)", "(0, ±√7)", "(±√5, 0)", "(0, ±√5)"], answer: 0 },
-            { id: 37, section: "Ellipse", q: "Ellipse 25x² + 9y² = 225. The end points of the latera recta will be", options: ["(±9/4, ±4)", "(±8/5, ±4)", "(±9/5, ±6)", "(±9/5, ±4)"], answer: 3 },
-            { id: 38, section: "Ellipse", q: "Ellipse 2x² + y² = 12. The equation of the latera recta will be", options: ["y = ±√3", "x = ±√3", "x = ±√6", "y = ±√6"], answer: 1 },
-            { id: 39, section: "Ellipse", q: "Ellipse 9x² + 16y² = 144. Its eccentricity will be", options: ["√3/4", "√7/4", "√5/4", "3/4"], answer: 1 },
-            { id: 40, section: "Ellipse", q: "Ellipse 4x² + 25y² = 100. The equation of its directrices will be", options: ["√21 x = ±23", "√21 y = ±25", "√21 x = ±27", "√21 x = ±25"], answer: 3 },
-            { id: 41, section: "Ellipse", q: "Ellipse 2x² + y² = 12. The distance between its directrices is", options: ["4√6", "2√6", "√6", "3√6"], answer: 0 },
-            { id: 42, section: "Ellipse", q: "Eccentricity of the ellipse satisfies:", options: ["e < 1", "e = 1", "e > 1", "None of them"], answer: 0 },
-            { id: 43, section: "Ellipse", q: "Which one of the following is the equation of an ellipse?", options: ["x² + y² = 8", "x² + 25y² = 25", "x² + y² = 1", "25x² + 25y² = 1"], answer: 1 },
-            { id: 44, section: "Ellipse", q: "Curve 16x² + 9y² - 64x - 54y + 1 = 0. Coordinates of its foci will be", options: ["(2, 2 ± √7)", "(2 ± √7, 2)", "(2, 3 ± √7)", "(2 ± √7, 3)"], answer: 2 },
-            { id: 45, section: "Ellipse", q: "9(x-1)² + 16(y-3)² = 144. End points of its major axis", options: ["(-3,3) (3,3)", "(-2,3) (3,3)", "(-3,3) (4,3)", "(-3,3) (5,3)"], answer: 3 },
-            { id: 46, section: "Ellipse", q: "3(x+2)² + 4(y+1)² = 12. Endpoints of its minor axis will be", options: ["(-2, -1 ± √2)", "(-1, -1 ± √3)", "(-2, -1 ± √5)", "(-2, -1 ± √3)"], answer: 0 },
-            { id: 47, section: "Ellipse", q: "x² + 9y² + 2x - 18y + 1 = 0. Length of the latera recta will be", options: ["1/3", "2/3", "1/2", "3/4"], answer: 1 },
-            { id: 48, section: "Ellipse", q: "4x² + y² + 8x - 10y + 13 = 0. The eccentricity will be", options: ["√3/2", "1/√2", "0.7071", "0.9"], answer: 0 },
-            { id: 49, section: "Ellipse", q: "9x² + 16y² - 18x - 96y + 9 = 0. Endpoints of its latera recta will be", options: ["(1±√7, 5), (1±√7, 2)", "(1±√7, 5), (1±√7, 1)", "(1±√7, 1), (1±√7, 4)", "(1±√7, 21/4), (1±√7, 3/4)"], answer: 3 },
-            { id: 50, section: "Ellipse", q: "x² + 9y² + 2x - 18y + 1 = 0. Equation of its directrices will be", options: ["x + 1 = ±(9/7)√7", "y + 1 = ±(9/7)√7", "y + 1 = ±(9/8)√8", "x + 1 = ±(9/8)√8"], answer: 0 },
-            { id: 51, section: "Ellipse", q: "Centre of ellipse 9x² - 18x + 4y² + 16y = 11", options: ["(1, -2)", "(1, 0)", "(2, 0)", "(1, 2)"], answer: 0 },
-            { id: 52, section: "Ellipse", q: "Ellipse with center at origin, major axis along y-axis, major axis = 20, minor axis = 12", options: ["25x² + 9y² = 900", "5x² + 7y² = 35", "25x² + 9y² = 225", "6x² + y² = 36"], answer: 0 },
-            { id: 53, section: "Ellipse", q: "Ellipse, center at origin, minor axis along x-axis, major axis = 10, foci distance = 4", options: ["25x² + 8y² = 200", "25x² + 7y² = 175", "25x² + 6y² = 150", "25x² + 9y² = 225"], answer: 3 },
-            { id: 54, section: "Ellipse", q: "Ellipse, center at origin, minor axis along y-axis, minor axis = 16, foci distance = 6", options: ["25x² + 8y² = 200", "8x² + 25y² = 1600", "16x² + 25y² = 1600", "16x² + 25y² = 400"], answer: 2 },
-            { id: 55, section: "Ellipse", q: "Ellipse, center at origin, major axis along x-axis, e = √7/4, latera recta = 9/2", options: ["9x² + 16y² = 288", "9x² + 16y² = 144", "9x² + 16y² = 576", "9x² + 16y² = 484"], answer: 1 },
-            { id: 56, section: "Ellipse", q: "Ellipse, center at origin, major axis along x-axis, e = 3/4, endpoints of minor axis (0, ±2√7)", options: ["7x² + 16y² = 448", "7x² + 16y² = 224", "14x² + 8y² = 448", "14x² + 8y² = 224"], answer: 0 },
-            { id: 57, section: "Ellipse", q: "Ellipse, center at origin, minor axis along x-axis, e = √57/11, vertices (0, ±11)", options: ["121x² + 64y² = 7740", "121x² + 64y² = 7730", "64x² + 121y² = 7744", "121x² + 64y² = 7744"], answer: 3 },
-            { id: 58, section: "Ellipse", q: "Ellipse with foci (0, ±2), center (0,0), vertices (0, ±4)", options: ["16x² + 12y² = 0", "16x² + 12y² = 192", "12x² + 16y² = 100", "12x² + 16y² = 192"], answer: 3 },
-            { id: 59, section: "Ellipse", q: "Ellipse with center (0,0), directrix x = 16, length of latus rectum = 12", options: ["2x² + 6y² = 8", "7x² + 4y² = -5", "3x² + 4y² = 192", "10x² + y² = 100"], answer: 2 },
-            { id: 60, section: "Ellipse", q: "Ellipse with endpoints of major axis (±6, 0) and passing through (2,3)", options: ["(1/36)x² + (1/81)y² = 1", "(1/81)x² + (1/36)y² = 1", "(8/81)x² + (1/36)y² = 1", "(1/36)x² + (8/81)y² = 1"], answer: 3 },
-            { id: 61, section: "Ellipse", q: "Ellipse with foci (1,2) & (1,4) and minor axis = 2", options: ["2(x-1)² + (y-3)² = 2", "2(x-1)² + (y-3)² = 4", "2(x-3)² + (y-1)² = 2", "2(x-3)² + (y-1)² = 4"], answer: 0 },
-            { id: 62, section: "Ellipse", q: "Ellipse with endpoints of minor axis (±3, 0) and directrices 7y = ±16√7", options: ["9x² + 16y² = 144", "16x² + 9y² = 144", "16x² + 9y² = 288", "x² + 2y² = 4"], answer: 0 },
-            { id: 63, section: "Ellipse", q: "Ellipse with e = √8/3 and directrices 8y = ±9√8", options: ["9x² + y² = 9", "x² + 9y² = 9", "9x² + 2y² = 18", "2x² + 7y² = 28"], answer: 0 },
-            { id: 64, section: "Ellipse", q: "Ellipse with minor axis 4 units along x-axis, distance between directrices = (50/21)√21", options: ["4x² + 25y² = 100", "9x² + y² = 9", "4x² + 9y² = 36", "25x² + 4y² = 100"], answer: 0 },
-            { id: 65, section: "Ellipse", q: "Ellipse with foci on x = 4, minor axis on y = -3, major axis = 8, minor axis = 4", options: ["4x² + y² + 32x + 6y + 57 = 0", "4x² + y² + 32x + 6y - 57 = 0", "4x² + y² + 30x + 6y + 57 = 0", "4x² + y² - 32x + 6y + 57 = 0"], answer: 3 },
-            { id: 66, section: "Ellipse", q: "Ellipse with center (-2,1), foci (±√7 - 2, 1), major axis = 8", options: ["9(x+2)² + 10(y-1)² = 90", "8(x+2)² + 9(y-1)² = 72", "7(x+2)² + 8(y-1)² = 56", "9(x+2)² + 16(y-1)² = 144"], answer: 3 },
-            { id: 67, section: "Ellipse", q: "Ellipse with major axis on y = -3, minor axis on x = -2, major = 8, minor = 4", options: ["x² + 4y² + 4x + 24y + 24 = 0", "x² + 4y² + 4x + 24y - 24 = 0", "x² + 4y² + 4x - 24y + 24 = 0", "x² + 4y² + 4x - 24y - 24 = 0"], answer: 0 },
-            { id: 68, section: "Ellipse", q: "Ellipse with vertices (4,-7) and (4,3) and foci (4,-6) and (4,2)", options: ["25x² + 9y² + 200x + 36y + 211 = 0", "25x² + 9y² + 200x + 36y - 211 = 0", "25x² + 9y² - 200x + 36y + 211 = 0", "25x² + 9y² + 200x - 36y + 211 = 0"], answer: 2 },
-            { id: 69, section: "Ellipse", q: "Ellipse with center (-3,2), minor axis on y = 2, major = 8, minor = 4", options: ["16x² + 4y² + 96x + 16y + 96 = 0", "16x² + 4y² + 96x - 16y + 96 = 0", "16x² + 4y² + 96x - 16y - 96 = 0", "16x² + 4y² - 96x + 16y - 96 = 0"], answer: 1 },
-            // Hyperbola (70-106)
-            { id: 70, section: "Hyperbola", q: "Hyperbola 9x² - 16y² = 144. The coordinates of the foci will be", options: ["(±2, 0)", "(±3, 0)", "(±4, 0)", "(±5, 0)"], answer: 3 },
-            { id: 71, section: "Hyperbola", q: "Hyperbola 2x² - y² = 10. The distance between its foci will be", options: ["2√13", "2√15", "2√17", "2√19"], answer: 1 },
-            { id: 72, section: "Hyperbola", q: "Hyperbola 16x² - 25y² = 400. The length of the transverse axis will be", options: ["2", "4", "6", "10"], answer: 3 },
-            { id: 73, section: "Hyperbola", q: "Hyperbola y² - 3x² = 12. The length of conjugate axis will be", options: ["2", "4", "6", "8"], answer: 1 },
-            { id: 74, section: "Hyperbola", q: "Hyperbola 4x² - y² = 16. The coordinates of its vertices will be", options: ["(±1, 0)", "(±√2, 0)", "(±2, 0)", "(0, ±2)"], answer: 2 },
-            { id: 75, section: "Hyperbola", q: "Hyperbola 9y² - 16x² = 144. Distance between its vertices will be", options: ["2", "4", "6", "8"], answer: 3 },
-            { id: 76, section: "Hyperbola", q: "Hyperbola 9y² - 4x² = 36. Distance between its directrices will be", options: ["(4/5)√5", "(5/4)√5", "8/5", "8/√13"], answer: 0 },
-            { id: 77, section: "Hyperbola", q: "Hyperbola 3x² - 2y² = 12. The length of latera recta will be", options: ["3", "6", "9", "12"], answer: 1 },
-            { id: 78, section: "Hyperbola", q: "Hyperbola 7y² - 4x² = 28. The equation of its directrices will be", options: ["11y = ±4√11", "13y = ±4√13", "11x = ±4√11", "13x = ±4√13"], answer: 0 },
-            { id: 79, section: "Hyperbola", q: "Hyperbola 9x² - 16y² = 144. The equation of its asymptotes will be", options: ["y = ±(4/3)x", "y = ±(4/5)x", "x = ±(4/7)y", "x = ±(4/3)y"], answer: 0 },
-            { id: 80, section: "Hyperbola", q: "Hyperbola 25y² - 16x² = 400. The equation of its asymptotes will be", options: ["y = ±(4/3)x", "y = ±(4/7)x", "y = ±(4/5)x", "x = ±(4/3)y"], answer: 2 },
-            { id: 81, section: "Hyperbola", q: "The eccentricity of hyperbola is", options: ["e > 1", "e < 1", "e = 1", "e = 0"], answer: 0 },
-            { id: 82, section: "Hyperbola", q: "Which statement is WRONG for a hyperbola?", options: ["c = 0", "c ≠ 0", "b² = a²(e²-1)", "b² = c² - a²"], answer: 0 },
-            { id: 83, section: "Hyperbola", q: "In case of hyperbola which of the following relation is correct?", options: ["a = c", "a > c", "a < c", "Both A & B"], answer: 2 },
-            { id: 84, section: "Hyperbola", q: "Coordinates of foci of x²/9 - y²/16 = 1", options: ["(±5, 0)", "(±2, 0)", "(±6, 0)", "(±3, 0)"], answer: 0 },
-            { id: 85, section: "Hyperbola", q: "-9x² + 16y² - 72x - 96y - 144 = 0. The coordinates of its vertices will be", options: ["(-4, 0), (-4, 6)", "(-4, 1), (-4, 7)", "(-4, -2), (-4, 8)", "(-4, -4), (-4, 10)"], answer: 0 },
-            { id: 86, section: "Hyperbola", q: "x² - y² - 4x + 8y - 21 = 0. The equation of asymptotes will be", options: ["x + y = 6, x - y + 2 = 0", "x + y = 2, y = x - 6", "y = x - 2, y = -x + 2", "x = 6 + y, x = -2 + y"], answer: 0 },
-            { id: 87, section: "Hyperbola", q: "4y² - x² + 40y - 4x = -60. The equation of asymptotes will be", options: ["2y = x + 8, 2y = -x + 12", "2y = x - 8, 2y = -x + 12", "2y = x - 8, 2y = -x - 12", "2y = x + 8, 2y = -x - 12"], answer: 2 },
-            { id: 88, section: "Hyperbola", q: "16(x+1)² - 8(y-3)² = 16. The equation of its directrices will be", options: ["y - 3 = ±1", "y - 3 = ±1/2", "y - 3 = ±1/√2", "x + 1 = ±1/√3"], answer: 3 },
-            { id: 89, section: "Hyperbola", q: "(y+3)² - 9(x+2)² = 36. The coordinates of its foci will be", options: ["(-2, -3 ± 2√10)", "(-2, -3 ± √10)", "(-2, ±2√10, -3)", "(-2, ±√10, -3)"], answer: 0 },
-            { id: 90, section: "Hyperbola", q: "16x² - y² - 32x - 6y = 57. The length of their latera recta will be", options: ["8", "16", "32", "64"], answer: 2 },
-            { id: 91, section: "Hyperbola", q: "Centre of the hyperbola 25x² - 150x - 9y² + 72y + 306 = 0 is", options: ["(6, 4)", "(5, 3)", "(7, 5)", "(3, 4)"], answer: 3 },
-            { id: 92, section: "Hyperbola", q: "Eccentricity of the hyperbola 9x² + 36x - 4y² + 8y - 4 = 0 is", options: ["√3/2", "√13/2", "√5/2", "√9/2"], answer: 1 },
-            { id: 93, section: "Hyperbola", q: "Hyperbola with center at origin, transverse axis along y-axis, transverse = 12, conjugate = 20", options: ["25x² - 9y² = 900", "25y² - 9x² = 900", "25x² - 3y² = 75", "25x² - 4y² = 100"], answer: 1 },
-            { id: 94, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along y-axis, transverse = 6, distance of foci = 5", options: ["16y² - 9x² = 144", "16x² - 9y² = 144", "16y² - 5x² = 80", "16x² - 5y² = 80"], answer: 0 },
-            { id: 95, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along x-axis, transverse = 50, latus recta = 18", options: ["9x² - 25y² = 5625", "3x² - 25y² = 5625", "9y² - 25x² = 5625", "3y² - 25x² = 5625"], answer: 0 },
-            { id: 96, section: "Hyperbola", q: "Rectangular hyperbola with foci (±2√2, 0)", options: ["x² - y² = 2", "x² - y² = 2√2", "x² - y² = 4", "xy = 1"], answer: 2 },
-            { id: 97, section: "Hyperbola", q: "Hyperbola with e = √2, distance of focus from directrix = 1/√2", options: ["x² - y² = 0", "x² - y² = 1", "x² - y² = 2", "x² - y² = 4"], answer: 1 },
-            { id: 98, section: "Hyperbola", q: "Rectangular hyperbola with latus rectum = 10", options: ["x² - y² = 1", "x² - y² = 2", "x² - y² = 5", "x² - y² = 25"], answer: 3 },
-            { id: 99, section: "Hyperbola", q: "In a rectangular hyperbola, ratio of latus rectum to major axis is", options: ["1 : 3", "1 : 2", "1 : 1", "2 : 1"], answer: 2 },
-            { id: 100, section: "Hyperbola", q: "Hyperbola with center at origin, focus (8,0), directrix x = 4", options: ["x² - y² = 4", "x² - y² = 1", "x² - y² = 16", "x² - y² = 32"], answer: 3 },
-            { id: 101, section: "Hyperbola", q: "Hyperbola with center at origin, e = 3, vertex (0,5)", options: ["6x² - 4y² = 4", "8y² - x² = 200", "3y² - x² = 6", "6y² - 8x² = 3"], answer: 1 },
-            { id: 102, section: "Hyperbola", q: "Hyperbola, center at origin, latus rectum = 64/3, transverse axis along x-axis, e = 5/3", options: ["16x² - 9y² = 576", "16x² - 4y² = 24", "6x² - 9y² = 224", "6x² - 4y² = 4"], answer: 0 },
-            { id: 103, section: "Hyperbola", q: "Hyperbola, center at origin, transverse axis along y-axis, conjugate = 14, distance between foci = 20√2", options: ["y²/150 - x²/49 = 1", "y²/151 - x²/49 = 1", "x²/151 - y²/49 = 1", "x²/150 - y²/49 = 1"], answer: 0 },
-            { id: 104, section: "Hyperbola", q: "Hyperbola, transverse axis on x = 2, transverse = 4, conjugate = 2 along y = 3", options: ["4x² - y² - 16x - 6y = -11", "4x² - y² + 16x + 6y = -11", "4x² - y² + 16x - 6y = -11", "4x² - y² - 16x + 6y = -11"], answer: 0 },
-            { id: 105, section: "Hyperbola", q: "Hyperbola with center (-1,3), e = √3, directrix x - 3 = 1/√3", options: ["2(x+1)² - (y-3)² = 2", "2(x+1)² - (y-3)² = 4", "2(x+1)² - 3(y-3)² = 6", "2(x+1)² - 4(y-3)² = 4"], answer: 0 },
-            { id: 106, section: "Hyperbola", q: "Hyperbola with center (2,4), foci (2±√13, 4), vertices (2±3, 4)", options: ["9(y-4)² - 4(x-2)² = 36", "9(y-4)² - 2(x-2)² = 36", "4(x-4)² - 9(y-2)² = 36", "9(x-2)² - 4(y-4)² = 36"], answer: 3 },
-        ];
+.bento{display:grid;gap:14px;grid-template-columns:repeat(12,1fr);grid-template-areas:"ev ev ev ev ev ev ev lb lb lb lb lb" "ev ev ev ev ev ev ev me me me me me" "ev ev ev ev ev ev ev cw cw cw cw cw" "dn dn dn dn dn dn dn dn rs rs rs rs" "dn dn dn dn dn dn dn dn bp bp bp bp" "hb hb hb hb hb hb tm tm tm tm tm tm"}
+.bento button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none;color:var(--tx);background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:border-color .2s,transform .2s}
+.bento button:hover,.bento button:focus-visible{border-color:var(--g);transform:translateY(-2px)}
+.bento h3{font-size:1.05rem}.bento .big{font-family:var(--serif);font-size:2.4rem;line-height:1.1;color:var(--g)}.bento small{color:var(--mu)}
+.b-ev{grid-area:ev;min-height:260px;background:linear-gradient(160deg,#0f1a0f,var(--s1))}.b-ev h3{font-size:2.2rem}
+.b-lb{grid-area:lb}.b-me{grid-area:me}.b-cw{grid-area:cw}.b-dn{grid-area:dn;min-height:150px}.b-rs{grid-area:rs}.b-bp{grid-area:bp}.b-hb{grid-area:hb;min-height:150px}.b-tm{grid-area:tm;min-height:150px}
+.b-hb h3{color:var(--gold)}
+@media(max-width:759px){.bento{grid-template-columns:1fr;grid-template-areas:"ev" "lb" "me" "cw" "dn" "rs" "bp" "hb" "tm"}.b-ev{min-height:150px}.b-ev h3{font-size:1.7rem}}
 
-        const SECTIONS = ["All", "Parabola", "Ellipse", "Hyperbola"];
-        const LABELS = ["A", "B", "C", "D"];
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{margin:0;-webkit-touch-callout:none;background:var(--bg);color:var(--tx);font:16px/1.55 var(--sans)}
+#app{position:fixed;inset:0}
+#chat{position:absolute;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:#0b0f0b;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+#chat .chath{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#chat .msgs{flex:1;overflow-y:auto}
+#chat .choices{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#main{position:absolute;inset:0;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;padding:20px 0 30px;visibility:hidden;background:var(--bg)}
+.view.active{visibility:visible}
+.bento button{font:inherit;text-align:left;cursor:pointer;color:var(--tx);background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color .2s,transform .2s}
+.bento button:hover,.bento button:focus-visible{border-color:var(--g);transform:translateY(-2px)}
+.foot{margin-top:40px;padding:20px 0 10px;color:var(--mu);opacity:.6;font-size:.8rem;text-align:center;border-top:1px solid var(--line)}
+.names span{opacity:0;animation:in .5s ease forwards}
+.honor .names{max-width:760px;margin-left:auto;margin-right:auto}
+.tombs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+#ov{position:fixed;inset:0;z-index:50;background:var(--paper);color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-y:auto}
+#ovin{opacity:0;transition:opacity .6s;max-width:760px}
+#ovin h2{font-size:2.2rem;color:#6b5420}
+#ov .btn{margin-top:22px;background:#2a2a1c;color:#fff}
+#lock{position:fixed;inset:0;z-index:100;display:none;cursor:wait}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-        const sectionColors = {
-            Parabola: { bg: "#1a1a2e", accent: "#e94560", light: "#ff6b8a", dim: "#2d2d4e" },
-            Ellipse: { bg: "#0f2027", accent: "#00b4d8", light: "#48cae4", dim: "#1a3a4a" },
-            Hyperbola: { bg: "#1a2a1a", accent: "#52b788", light: "#74c69d", dim: "#1e3a2a" },
-        };
-        const defaultColors = { bg: "#1a1a2e", accent: "#7c3aed", light: "#a78bfa", dim: "#2d2040" };
+.back{font:inherit;font-size:.9rem;color:#fff;background:transparent;border:1px solid var(--g2);border-radius:999px;padding:7px 16px;margin-bottom:16px;cursor:pointer}
+.back:hover,.back:focus-visible{border-color:var(--g);color:var(--g)}
+@media(min-width:760px){
+#chat{max-width:none;border:0}
+#chat .msgs{padding:28px 10%}#chat .m{max-width:60%;font-size:1.05rem;padding:11px 16px}
+#chat .choices{padding:16px 10% 24px;align-items:flex-end}#chat .choices button{max-width:60%;font-size:1.02rem}
+#chat .chath{padding-left:10%}}
+@media(min-width:760px) and (min-height:640px){
+#v-home{overflow:hidden;padding:14px 0 8px}
+#v-home .wrap{height:100%;display:flex;flex-direction:column}
+#v-home .top{padding:0 0 10px}
+#v-home .brand img{width:42px;height:43px}
+#v-home .bento{flex:1;min-height:0;grid-template-rows:repeat(6,minmax(0,1fr));gap:10px}
+.bento button{padding:10px 16px;min-height:0;overflow:hidden}
+.b-ev,.b-dn,.b-hb,.b-tm{min-height:0}
+.b-ev .big{font-size:3rem}
+.b-rs .big,.b-bp .big{font-size:1.25rem!important;line-height:1.1}.bento button{gap:2px}
+#v-home .foot{margin-top:8px;padding:8px 0 0;border:0}}
 
-        function getColors(section) {
-            return sectionColors[section] || defaultColors;
-        }
+/* chat additions */
+.choices:empty{display:none}
+.m.them{overflow-wrap:anywhere}.m.me{overflow-wrap:anywhere}
+.sys{align-self:center;color:var(--mu);font-size:.8rem;margin:10px 0 2px;text-align:center;animation:in .3s ease both}
+.m .trig{font:inherit;font-weight:700;color:var(--g);background:none;border:0;border-bottom:2px solid var(--g);border-radius:2px;padding:0 2px;cursor:pointer;text-shadow:0 0 8px rgba(57,255,74,.55);animation:glow 1.8s ease-in-out infinite}
+.m .trig:hover{background:rgba(57,255,74,.14)}
+.m .trig:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@keyframes glow{50%{text-shadow:0 0 15px rgba(57,255,74,.95);border-bottom-color:var(--g2)}}
+.composer{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--s1);animation:in .3s ease both}
+.composer input{flex:1;min-width:0;font:inherit;color:#fff;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.composer input:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.composer button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--g2);color:#fff;cursor:pointer;display:grid;place-items:center}
+.composer button:hover{background:var(--g);color:#000}
+.composer input:disabled,.composer button:disabled{opacity:.4;cursor:not-allowed}
+#chat.hasc .choices{padding-bottom:12px}
+@media(min-width:760px){.composer{padding-left:10%;padding-right:10%}.composer input{font-size:1.02rem}}
+@media(prefers-reduced-motion:reduce){.m .trig{animation:none}}
 
-        const { useState, useEffect } = React;
+/* no text selection */
+*{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+/* skip button: top right */
+#ov #skip{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));margin:0;padding:8px 18px;font-size:.9rem;z-index:2}
+/* donate */
+.tools{margin:16px 0 4px}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srow input[type=search]{flex:1 1 220px;max-width:300px;width:auto}
+.funnels{display:flex;flex-wrap:wrap;gap:6px}
+.fun{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.82rem;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.fun svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fun[aria-pressed=true]{border-color:var(--g);color:var(--g);background:rgba(57,255,74,.08)}
+.fun:disabled{opacity:.35;cursor:not-allowed}
+.fun:focus-visible,.tick input:focus-visible,.range select:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.note{color:var(--mu);font-size:.8rem;margin:10px 0 0}
+.tick{display:inline-flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer}
+.tick input{accent-color:var(--g);width:16px;height:16px;margin:0}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;color:var(--mu)}
+.range select{font:inherit;color:var(--tx);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.dmeta{color:var(--mu);font-size:.88rem;margin:16px 0 4px}
+.chip[aria-disabled=true]{opacity:.4;cursor:default}
+.empty{color:var(--mu);padding:18px 4px}
+.cwrap{overflow-x:auto}.cwrap .chart{min-width:620px}
+.chart rect.bp{fill:#8a6f2a}.chart rect.bp:hover,.chart rect.bp.on{fill:var(--gold)}
+.chart line{stroke:var(--mu);stroke-dasharray:4 4;opacity:.7}
+.chart rect:focus-visible{outline:none;stroke:#fff;stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mu);font-size:.82rem;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#tb tr[data-i]{cursor:pointer}#tb tr.sel{background:rgba(57,255,74,.14);box-shadow:inset 3px 0 0 var(--g)}#tb tr:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.chart line.lr{stroke:var(--g);stroke-dasharray:none;opacity:.95;stroke-width:1.5}.chart line.lb{stroke:var(--gold);stroke-dasharray:none;opacity:.95;stroke-width:1.5}
+.chart .tq{fill:var(--mu)}.chart .tr{fill:var(--g)}.chart .tg{fill:var(--gold)}.chart .ln{font-size:10px}
+.ccap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--tx);margin:6px 0 8px}
+</style></head><body>
+<div id="app">
+<div id="chat"><div class="chath"><img class="av" src="data:image/jpeg;base64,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" alt="HồĐào"><div><b>HồĐào</b><small id="cstat">Active now</small></div></div>
+<div class="msgs" id="msgs" aria-live="polite"></div><div class="choices" id="choices"></div><div class="composer" id="composer" hidden><input id="cin" type="text" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Message" aria-label="Message"><button id="csend" type="button" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 
-        function PasswordGate({ onUnlock }) {
-            const [input, setInput] = useState("");
-            const [error, setError] = useState(false);
-            const [shake, setShake] = useState(false);
+<div id="main" hidden>
+<div id="stage">
+<div class="view active" id="v-home"><div class="wrap">
+<header class="top" style="padding-top:0"><div class="brand"><img src="data:image/png;base64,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" alt="TheBlackArmy logo"><div><small>Pocket Ant · Season 7</small><h1>TheBlackArmy</h1></div></div></header>
+<div class="bento">
+<button class="b-ev" data-go="event"><h3>Event</h3><div><div class="big">12,480,000</div><small>Clan total points · sample</small></div></button>
+<button class="b-lb" data-go="event"><h3>Leaderboards</h3><small>1. HoDao · 2. BER5ERKER · 3. Agvcfh</small></button>
+<button class="b-me" data-go="event"><h3>Mini event</h3><small>Most wins per mini event</small></button>
+<button class="b-cw" data-go="event"><h3>Clan war</h3><small>Top performer</small></button>
+<button class="b-dn" data-go="donate"><h3>Donation report</h3><small>Pick a week, search a member, see weekly totals</small></button>
+<button class="b-rs" data-go="donate"><h3>Average RSS</h3><div class="big" style="font-size:1.6rem" id="avr">–</div></button>
+<button class="b-bp" data-go="donate"><h3>Average BP+HD</h3><div class="big" style="font-size:1.6rem" id="avb">–</div></button>
+<button class="b-hb" data-go="honor"><h3>Honor board</h3><small id="hbs"></small></button>
+<button class="b-tm" data-go="tomb"><h3>Tombstones</h3><small id="tms"></small></button>
+</div></div></div>
 
-            function handleSubmit() {
-                if (input === CORRECT_PASSWORD) {
-                    onUnlock();
-                } else {
-                    setError(true);
-                    setShake(true);
-                    setTimeout(() => setShake(false), 500);
-                }
-            }
+<div class="view" id="v-event"><div class="wrap"><h2>Event</h2><p class="sub">TBA Points, mini events and clan war.</p>
+<div class="chips" id="ev-tabs"></div><div id="ev-body"></div></div></div>
+<div class="view" id="v-donate"><div class="wrap"><h2>Donation report</h2><p class="sub">Weekly RSS and BP+HD donations per member.</p>
+<div class="chips" id="chips" role="group" aria-label="Select weeks"></div>
+<div class="tools">
+<div class="srow"><input type="search" id="q" placeholder="Search member" aria-label="Search member" autocomplete="off" spellcheck="false"><div class="funnels" id="funnels" role="group" aria-label="Filter by rank"></div></div>
+<p class="note">Some names contain special characters or look-alike letters, which can make them harder to find. If a search finds nothing, try a shorter part of the name.</p>
+<label class="tick"><input type="checkbox" id="rtick"> Select a range of weeks</label>
+<div class="range" id="range" hidden><label>From <select id="rf"></select></label><label>to <select id="rt"></select></label></div>
+</div>
+<p class="dmeta" id="dmeta" aria-live="polite"></p>
+<p class="note" style="margin:0 0 8px">Click a member to chart them (click again to deselect). You can select several. Nothing selected = the whole list.</p>
+<table><thead id="th"></thead><tbody id="tb"></tbody></table>
+<h3 style="margin-top:26px">Weekly donate trend</h3><p class="sub" id="csub"></p>
+<div class="ccap"><span id="ccap"></span><button type="button" class="fun" id="cclear" hidden>Clear selection</button></div>
+<div class="cwrap"><svg class="chart" id="chs" viewBox="0 0 600 220" role="img" aria-label="Weekly donate bar chart, RSS and BP+HD against quota"></svg></div>
+<div class="legend"><span><i style="background:var(--g2)"></i>RSS</span><span><i style="background:#8a6f2a"></i>BP+HD</span><span id="lgq"></span><span>Solid lines = average over the weeks shown</span></div>
+<p class="read" id="rd"></p></div></div>
 
-            const containerStyle = {
-                minHeight: "100vh",
-                background: "linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "24px",
-                fontFamily: "'Segoe UI', system-ui, sans-serif",
-            };
+<div class="view" id="v-honor"><div class="wrap"><h2>Honor board<span class="badge" id="hb2" hidden>Provisional</span></h2><p class="sub" id="hsub">Members present for the entire season.</p><div class="honor"><h3>Honor</h3><p>Present from the first week to the last.</p><div class="names" id="hn2"></div></div></div></div>
 
-            const cardStyle = {
-                width: "100%",
-                maxWidth: "380px",
-                background: "#2d2d4ecc",
-                border: "1px solid #7c3aed44",
-                borderRadius: "20px",
-                padding: "36px 28px",
-                animation: shake ? "shake 0.4s ease" : "none",
-            };
+<div class="view" id="v-tomb"><div class="wrap"><h2>Tombstones</h2><p class="sub">In memory. No statistics shown.</p><div class="tombs" id="tombs"></div></div></div>
+</div></div>
 
-            return React.createElement('div', { style: containerStyle },
-                React.createElement('div', { style: cardStyle },
-                    React.createElement('div', { style: { textAlign: "center", marginBottom: "28px" } },
-                        React.createElement('div', { style: { fontSize: "36px", marginBottom: "12px" } }, "🔐"),
-                        React.createElement('p', { style: { fontSize: "20px", fontWeight: "700", color: "#a78bfa", margin: "0 0 6px" } }, "Conic Sections Quiz"),
-                        React.createElement('p', { style: { fontSize: "13px", color: "#888", margin: 0 } }, "Enter password to continue")
-                    ),
-                    React.createElement('input', {
-                        type: "password",
-                        value: input,
-                        onChange: e => { setInput(e.target.value);
-                            setError(false); },
-                        onKeyDown: e => e.key === "Enter" && handleSubmit(),
-                        placeholder: "Password",
-                        style: {
-                            width: "100%",
-                            padding: "12px 16px",
-                            borderRadius: "10px",
-                            border: `1px solid ${error ? "#e94560" : "#444"}`,
-                            background: "#1a1a2e",
-                            color: "#fff",
-                            fontSize: "15px",
-                            outline: "none",
-                            boxSizing: "border-box",
-                            marginBottom: "8px",
-                        },
-                        autoFocus: true
-                    }),
-                    error && React.createElement('p', { style: { color: "#e94560", fontSize: "13px", margin: "0 0 10px" } }, "Incorrect password. Try again."),
-                    React.createElement('button', {
-                        onClick: handleSubmit,
-                        style: {
-                            width: "100%",
-                            padding: "13px",
-                            borderRadius: "10px",
-                            background: "#7c3aed",
-                            color: "#fff",
-                            border: "none",
-                            fontSize: "15px",
-                            fontWeight: "600",
-                            cursor: "pointer",
-                            marginTop: "6px",
-                        }
-                    }, "Unlock →")
-                )
-            );
-        }
+<div id="ov" role="dialog" aria-label="Honor screen"><div id="ovin"><h2>Honor<span class="badge" id="hb1" hidden>Provisional</span></h2><p>These members stood with TheBlackArmy through the entire season.</p><div class="honor" style="background:none;border:0;padding:0"><div class="names" id="hn1"></div></div><button class="btn" id="skip">Skip</button></div></div>
+<div id="lock"></div>
+</div>
 
-        function Quiz() {
-            const [activeSection, setActiveSection] = useState("All");
-            const [mode, setMode] = useState("menu");
-            const [filtered, setFiltered] = useState([]);
-            const [shuffled, setShuffled] = useState([]);
-            const [current, setCurrent] = useState(0);
-            const [selected, setSelected] = useState(null);
-            const [answers, setAnswers] = useState({});
-            const [revealed, setRevealed] = useState(false);
-            const [reviewIdx, setReviewIdx] = useState(0);
+<script type="application/json" id="season-data">{"weeksPlanned":18,"display":{"аntkjjjk":"Elv"},"quota":{"rss":105000,"bphd":{"upToWeek":4,"early":420,"late":280}},"footer":"Data is extracted around 23:50 UTC every Sunday.","epitaphs":{},"weeks":[{"n":1,"label":"28-09","date":"2026-09-28","m":[["аntkjjjk","Queen",590481,710],["suhas1","Supermajor",144943,280],["Lordgagan","Supermajor",181482,500],["2344333","Major",653162,880],["antkjjjk","Major",531427,690],["Nona!!","Major",422371,150],["Rupar","Major",433996,590],["TBA_Rudra","Major",230000,1120],["HoDao","Major",297797,460],["Pickky","Major",239976,200],["Firnas","Major",100722,160],["SirDrLord","Major",228000,480],["1234pavan","Major",270901,530],["Mr_NoobAnt","Major",243488,520],["3097694635","Major",29997,20],["АндрейI","Major",31203,240],["BER5ERKER","Major",81851,320],["Floсk","Major",0,0],["NOTFORONE","Major",0,0],["SirAkom","Major",0,0],["HADXuanTr","Worker",198692,450],["snopia","Worker",301969,440],["Fiot_","Worker",0,0],["XDAnshu","Worker",687247,560],["YaJueXd","Worker",378000,480],["phamlen196","Worker",254919,350],["DimonRed","Worker",193469,540],["qwertjs","Worker",148721,420],["xia_","Worker",546549,560],["imortabl","Worker",64028,40],["bilbyi","Worker",305967,80],["zappyyao","Worker",133999,280],["Veenu","Worker",143171,430],["binopro567","Worker",81798,200],["pvzfusion","Worker",85454,300],["LUCAR","Worker",130226,240],["Hassaan","Larva",0,0],["derzzik","Larva",434415,160],["Аpocalypse","Larva",206996,30],["samseverus","Larva",147000,180],["SinisterSG","Larva",135000,420],["atafire","Larva",152245,250],["htsh","Larva",167000,320],["Im_An_Owl","Larva",178570,230],["Electronix","Larva",237995,410],["Lone_Wolf","Larva",224804,430],["Xd_Death","Larva",183098,320],["SantiantsM","Larva",258403,360],["SonIsChad","Larva",111966,120],["Death69420","Larva",103000,80],["Gonzok","Larva",145097,180],["WarCrime","Larva",111642,360],["Buzzbuzz66","Larva",84999,120],["vsgsfsfwfs","Larva",36000,160],["drynaj","Larva",45000,160],["xGOLIATHx","Larva",2700,0],["Afsheen","Larva",32000,0],["Agvcfh","Larva",210481,310]]},{"n":2,"label":"05-10","date":"2026-10-05","m":[["2344333","Queen",237679,470],["HoDao","Supermajor",254774,480],["Lordgagan","Supermajor",239957,580],["аntkjjjk","Major",560210,1280],["antkjjjk","Major",267691,610],["Pickky","Major",209979,200],["Nona!!","Major",179560,30],["Rupar","Major",310410,340],["1234pavan","Major",378565,560],["TBA_Rudra","Major",90995,80],["Firnas","Major",19623,80],["Mr_NoobAnt","Major",280687,160],["SirDrLord","Major",85500,260],["suhas1","Major",105279,160],["BER5ERKER","Major",136588,320],["АндрейI","Major",34436,180],["NOTFORONE","Major",15000,0],["Floсk","Major",0,0],["SirAkom","Major",0,0],["3097694635","Major",107371,220],["atafire","Worker",499283,440],["HADXuanTr","Worker",190877,560],["YaJueXd","Worker",315000,480],["snopia","Worker",137937,560],["derzzik","Worker",14400,200],["XDAnshu","Worker",122415,360],["phamlen196","Worker",30000,160],["DimonRed","Worker",144116,240],["xia_","Worker",540921,440],["Lone_Wolf","Worker",207536,400],["qwertjs","Worker",112897,420],["bilbyi","Worker",303968,80],["zappyyao","Worker",133743,280],["SantiantsM","Worker",126994,300],["imortabl","Worker",19472,90],["Veenu","Worker",114855,370],["binopro567","Worker",0,0],["LUCAR","Worker",125013,210],["ZENIX!","Larva",139287,110],["Аpocalypse","Larva",78302,80],["SinisterSG","Larva",105000,520],["samseverus","Larva",105000,180],["Electronix","Larva",214998,450],["htsh","Larva",43000,180],["Xd_Death","Larva",168997,280],["SonIsChad","Larva",107521,480],["Im_An_Owl","Larva",80942,240],["Buzzbuzz66","Larva",105000,40],["vsgsfsfwfs","Larva",159067,360],["WarCrime","Larva",108797,320],["papá_","Larva",0,40],["Gonzok","Larva",106125,290],["Agvcfh","Larva",127990,240],["drynaj","Larva",115000,440],["AsadHaider","Larva",0,0]]},{"n":3,"label":"12-10","date":"2026-10-12","m":[["аntkjjjk","Queen",446328,580],["HoDao","Supermajor",158344,480],["Lordgagan","Supermajor",235640,610],["2344333","Major",303910,610],["antkjjjk","Major",246310,960],["Pickky","Major",209979,200],["Nona!!","Major",170082,170],["1234pavan","Major",194781,530],["Rupar","Major",235191,390],["TBA_Rudra","Major",74500,200],["Mr_NoobAnt","Major",103478,330],["Firnas","Major",1999,160],["SirDrLord","Major",0,0],["suhas1","Major",106247,160],["BER5ERKER","Major",110078,400],["АндрейI","Major",29305,210],["NOTFORONE","Major",0,0],["Floсk","Major",0,0],["SirAkom","Major",0,0],["3097694635","Major",44660,0],["atafire","Worker",62500,110],["HADXuanTr","Worker",119414,590],["YaJueXd","Worker",105000,400],["snopia","Worker",158155,480],["derzzik","Worker",31996,40],["XDAnshu","Worker",105716,400],["Electronix","Worker",139674,350],["xia_","Worker",493593,560],["DimonRed","Worker",77015,210],["Agvcfh","Worker",225114,490],["bilbyi","Worker",269973,40],["Lone_Wolf","Worker",109467,200],["SantiantsM","Worker",104999,200],["zappyyao","Worker",106140,280],["Veenu","Worker",159433,380],["imortabl","Worker",0,0],["LUCAR","Worker",54573,80],["SinisterSG","Larva",105000,420],["Аpocalypse","Larva",0,0],["samseverus","Larva",75000,80],["Im_An_Owl","Larva",114880,350],["SonIsChad","Larva",101621,230],["pocket123","Larva",105675,80],["htsh","Larva",74999,220],["mitologia5","Larva",137381,480],["vsgsfsfwfs","Larva",97767,320],["Fumiga1027","Larva",59994,80],["Gonzok","Larva",121075,180],["Xd_Death","Larva",48000,220],["Buzzbuzz66","Larva",84999,80],["WarCrime","Larva",30500,80],["Lostsoull","Larva",55161,80],["drynaj","Larva",141000,440],["HombreMono","Larva",26102,40],["8__8","Larva",0,0],["ов737кг","Larva",25000,0],["SucVatHoc","Larva",54000,0]]},{"n":4,"label":"19-10","date":"2026-10-19","m":[["2344333","Queen",364391,660],["HoDao","Supermajor",149612,320],["Lordgagan","Supermajor",136042,320],["аntkjjjk","Major",461323,1120],["antkjjjk","Major",396816,1010],["Pickky","Major",179982,280],["1234pavan","Major",216848,560],["Nona!!","Major",218497,270],["Rupar","Major",246835,280],["TBA_Rudra","Major",45000,560],["Mr_NoobAnt","Major",185545,380],["Firnas","Major",8068,90],["suhas1","Major",45843,80],["BER5ERKER","Major",121960,400],["АндрейI","Major",39236,300],["NOTFORONE","Major",0,0],["SirDrLord","Major",0,0],["SirAkom","Major",0,0],["3097694635","Major",81258,40],["atafire","Worker",102420,320],["HADXuanTr","Worker",122488,520],["YaJueXd","Worker",189000,480],["SinisterSG","Worker",120000,610],["xia_","Worker",543735,520],["DimonRed","Worker",101360,130],["Agvcfh","Worker",132126,440],["snopia","Worker",204708,560],["bilbyi","Worker",420887,0],["XDAnshu","Worker",140301,510],["Im_An_Owl","Worker",198446,630],["Veenu","Worker",158048,390],["derzzik","Worker",87052,320],["Gonzok","Worker",111683,160],["Lone_Wolf","Worker",21464,210],["SantiantsM","Worker",119988,240],["Xd_Death","Worker",65080,200],["zappyyao","Worker",145476,280],["imortabl","Worker",28630,0],["LUCAR","Worker",36651,80],["AsadHaider","Worker",0,0],["samseverus","Larva",142799,240],["Аpocalypse","Larva",737,0],["phamlen196","Larva",18499,250],["htsh","Larva",102763,240],["SonIsChad","Larva",103587,340],["vsgsfsfwfs","Larva",82067,340],["cuong45","Larva",59000,0],["Lostsoull","Larva",148906,160],["Buzzbuzz66","Larva",94997,40],["Wesam24SA","Larva",15172,0],["Rynox","Larva",0,80],["Fumiga1027","Larva",112965,240],["galaxyo","Larva",76860,120],["mitologia5","Larva",130996,580],["WarCrime","Larva",30872,40],["okjwjrurhw","Larva",35800,120],["Guizing","Larva",50722,0],["drynaj","Larva",94267,320]]},{"n":5,"label":"26-10","date":"2026-10-26","m":[["HoDao","Queen",214301,560],["antkjjjk","Supermajor",276557,850],["Lordgagan","Supermajor",171816,280],["аntkjjjk","Major",254307,640],["2344333","Major",615083,1200],["1234pavan","Major",243120,560],["Pickky","Major",209979,280],["Nona!!","Major",150551,140],["Mr_NoobAnt","Major",313680,390],["TBA_Rudra","Major",38000,120],["Rupar","Major",290873,260],["Firnas","Major",31996,80],["suhas1","Major",37214,80],["АндрейI","Major",116198,350],["BER5ERKER","Major",14865,80],["SirAkom","Major",0,0],["3097694635","Major",84275,160],["HADXuanTr","Worker",137387,640],["YaJueXd","Worker",189000,560],["SinisterSG","Worker",120000,330],["Agvcfh","Worker",209277,440],["snopia","Worker",267823,840],["Veenu","Worker",184682,280],["DimonRed","Worker",104324,410],["xia_","Worker",466569,480],["samseverus","Worker",140349,100],["bilbyi","Worker",239042,40],["SonIsChad","Worker",67280,230],["Im_An_Owl","Worker",10647,260],["imortabl","Worker",195005,350],["SantiantsM","Worker",172989,280],["Gonzok","Worker",104813,180],["XDAnshu","Worker",152477,320],["zappyyao","Worker",163721,360],["mitologia5","Worker",133095,40],["cuong45","Larva",201999,200],["kruk2137","Larva",128057,40],["derzzik","Larva",173902,480],["RFjenos","Larva",164587,310],["Аpocalypse","Larva",22000,0],["phamlen196","Larva",44997,300],["galaxyo","Larva",133324,460],["vsgsfsfwfs","Larva",92000,250],["Lone_Wolf","Larva",46208,180],["pocket123","Larva",57999,340],["yugi_muto","Larva",14360,40],["Buzzbuzz66","Larva",79998,0],["Xd_Death","Larva",97399,100],["Fumiga1027","Larva",107406,400],["Candcnek","Larva",45000,160],["sangsjj","Larva",92626,220],["Draxboy","Larva",51887,20],["uueu77","Larva",0,0],["POLO_INWZA","Larva",0,0],["khang12385","Larva",44997,0],["Guizing","Larva",139100,200],["drynaj","Larva",29997,80],["LUCAR","Larva",88067,120],["NOTFORONE","Larva",15000,0],["SirDrLord","Larva",0,0]]},{"n":6,"label":"02-11","date":"2026-11-02","m":[["HoDao","Queen",192503,520],["antkjjjk","Supermajor",338172,1040],["Lordgagan","Supermajor",150965,320],["аntkjjjk","Major",568045,1120],["2344333","Major",720196,1120],["1234pavan","Major",177034,640],["Pickky","Major",209979,240],["Nona!!","Major",224037,170],["Mr_NoobAnt","Major",142141,90],["TBA_Rudra","Major",24500,320],["Rupar","Major",115862,180],["Firnas","Major",19817,40],["suhas1","Major",0,0],["АндрейI","Major",83798,280],["BER5ERKER","Major",99216,360],["SirAkom","Major",0,0],["3097694635","Major",56859,240],["HADXuanTr","Worker",123850,600],["YaJueXd","Worker",231000,320],["Agvcfh","Worker",191458,600],["SinisterSG","Worker",105000,450],["snopia","Worker",206392,640],["Veenu","Worker",175146,350],["DimonRed","Worker",104621,260],["bilbyi","Worker",166187,40],["samseverus","Worker",124501,120],["derzzik","Worker",125090,130],["xia_","Worker",544531,240],["kruk2137","Worker",605767,400],["imortabl","Worker",78405,160],["SonIsChad","Worker",31054,80],["zappyyao","Worker",171596,280],["Gonzok","Worker",81355,140],["SantiantsM","Worker",89500,220],["Im_An_Owl","Worker",35358,30],["XDAnshu","Worker",161862,280],["_LSS_","Larva",100048,120],["cuong45","Larva",149101,320],["Lone_Wolf","Larva",59949,80],["Аpocalypse","Larva",0,0],["phamlen196","Larva",46000,80],["RFjenos","Larva",105000,460],["vsgsfsfwfs","Larva",20000,160],["galaxyo","Larva",26320,80],["Buzzbuzz66","Larva",84999,40],["bobsusjj","Larva",0,0],["Xd_Death","Larva",59099,160],["khang12385","Larva",75026,170],["Nom_Nom","Larva",79646,80],["Bou","Larva",20000,0],["Birjot","Larva",63267,40],["sangsjj","Larva",78149,140],["odoznsnd","Larva",15000,80],["mitologia5","Larva",15000,100],["RajinAmed","Larva",0,0],["OrekiVN","Larva",15000,0],["drynaj","Larva",50080,0],["LUCAR","Larva",92448,320],["Not_LilALT","Larva",32325,120]]},{"n":7,"label":"09-11","date":"2026-11-09","m":[["HoDao","Queen",235676,640],["antkjjjk","Supermajor",242298,1280],["Lordgagan","Supermajor",113112,310],["аntkjjjk","Major",426108,1010],["2344333","Major",668619,1280],["1234pavan","Major",179255,560],["Pickky","Major",209979,360],["Nona!!","Major",196227,140],["Mr_NoobAnt","Major",409147,550],["TBA_Rudra","Major",78000,160],["Rupar","Major",238028,350],["XDAnshu","Major",117683,320],["АндрейI","Major",31356,320],["BER5ERKER","Major",29938,160],["SirAkom","Major",0,0],["3097694635","Major",58697,80],["Agvcfh","Worker",320371,720],["HADXuanTr","Worker",159153,360],["SinisterSG","Worker",105000,510],["snopia","Worker",187981,320],["cuong45","Worker",166485,80],["Veenu","Worker",112070,450],["bilbyi","Worker",237033,20],["xia_","Worker",542096,480],["DimonRed","Worker",82001,280],["zappyyao","Worker",177983,400],["derzzik","Worker",74693,380],["SantiantsM","Worker",76494,240],["suhas1","Worker",0,0],["atafire","Larva",102677,120],["bobsusjj","Larva",227900,440],["samseverus","Larva",93581,100],["Аpocalypse","Larva",0,0],["Gonzok","Larva",87514,120],["phamlen196","Larva",0,120],["SonIsChad","Larva",69,230],["vsgsfsfwfs","Larva",79000,200],["Котейка!","Larva",34109,160],["snapbigs","Larva",107958,80],["Ratikrosh","Larva",170861,200],["Im_An_Owl","Larva",15685,230],["Buzzbuzz66","Larva",44997,40],["Xd_Death","Larva",22000,0],["BEARSTAR","Larva",15000,160],["Hirsti","Larva",149213,120],["Candcnek","Larva",105000,200],["sangsjj","Larva",15000,40],["Nom_Nom","Larva",80000,160],["elel","Larva",21500,0],["Bou","Larva",94000,280],["OrekiVN","Larva",113296,260],["rosaline_","Larva",16000,20],["Birjot","Larva",11705,20],["drynaj","Larva",75000,240],["Corrupt!on","Larva",90000,160],["guell2015","Larva",31930,80],["LUCAR","Larva",81279,320],["AsadHaider","Larva",0,0]]},{"n":8,"label":"16-11","date":"2026-11-16","m":[["HoDao","Queen",291338,560],["antkjjjk","Supermajor",347586,1120],["Lordgagan","Supermajor",105749,320],["2344333","Major",735791,1920],["аntkjjjk","Major",442627,1010],["TBA_Rudra","Major",790000,1280],["Mr_NoobAnt","Major",609271,1120],["1234pavan","Major",133332,480],["Pickky","Major",209979,360],["Nona!!","Major",193904,130],["Rupar","Major",396386,400],["XDAnshu","Major",42234,160],["АндрейI","Major",51432,160],["BER5ERKER","Major",0,40],["SirAkom","Major",0,0],["3097694635","Major",33875,60],["Agvcfh","Worker",234074,560],["SinisterSG","Worker",105000,380],["cuong45","Worker",156994,180],["Veenu","Worker",116893,410],["snopia","Worker",70034,160],["bilbyi","Worker",89991,0],["derzzik","Worker",70403,200],["xia_","Worker",414405,400],["zappyyao","Worker",136344,310],["Hirsti","Worker",317569,480],["atafire","Larva",215737,560],["YaJueXd","Larva",315000,320],["Quasar_","Larva",52562,120],["Oniii_Chan","Larva",59824,120],["samseverus","Larva",88184,220],["DimonRed","Larva",65600,210],["bobsusjj","Larva",137832,400],["lirfi","Larva",112977,360],["vsgsfsfwfs","Larva",60441,240],["phamlen196","Larva",0,40],["Gonzok","Larva",98780,280],["Ratikrosh","Larva",153517,320],["Buzzbuzz66","Larva",58752,0],["Xd_Death","Larva",79603,160],["SantiantsM","Larva",81588,140],["zamjake126","Larva",0,0],["Corrupt!on","Larva",75000,200],["rosaline_","Larva",64000,180],["elel","Larva",129407,100],["Nom_Nom","Larva",114000,240],["elijah1263","Larva",18034,0],["pleaseopen","Larva",122481,280],["OrekiVN","Larva",64999,160],["dhsj","Larva",39996,100],["Pisces","Larva",90000,100],["Bou","Larva",101454,270],["LUCAR","Larva",110341,20],["EmptyVoid","Larva",37195,40]]},{"n":9,"label":"23-11","date":"2026-11-23","m":[["HoDao","Queen",319876,560],["antkjjjk","Supermajor",341896,1120],["Lordgagan","Supermajor",159497,160],["2344333","Major",735257,2240],["аntkjjjk","Major",397833,930],["TBA_Rudra","Major",750000,1040],["Mr_NoobAnt","Major",675953,770],["1234pavan","Major",145163,640],["Pickky","Major",209979,240],["Nona!!","Major",203452,120],["Rupar","Major",249857,350],["XDAnshu","Major",69925,240],["АндрейI","Major",21294,200],["BER5ERKER","Major",32177,120],["3097694635","Major",82671,0],["SirAkom","Major",0,0],["Agvcfh","Worker",210826,560],["YaJueXd","Worker",168000,480],["SinisterSG","Worker",105000,530],["cuong45","Worker",121991,0],["atafire","Worker",100486,480],["Veenu","Worker",106878,390],["snopia","Worker",91133,260],["zappyyao","Worker",142649,310],["bobsusjj","Worker",151202,320],["xia_","Worker",145032,280],["Ratikrosh","Worker",81133,320],["Hirsti","Worker",255364,280],["Alex_pro","Larva",127664,300],["samseverus","Larva",158503,300],["Quasar_","Larva",264252,360],["Oniii_Chan","Larva",130239,400],["bilbyi","Larva",115399,0],["DimonRed","Larva",94000,400],["derzzik","Larva",0,40],["Gonzok","Larva",48700,120],["vsgsfsfwfs","Larva",79689,200],["Buzzbuzz66","Larva",105000,80],["Pisces","Larva",137997,210],["EmptyVoid","Larva",282339,280],["Xd_Death","Larva",66239,160],["jdidjxgsjs","Larva",0,0],["Nell911","Larva",101997,360],["SantiantsM","Larva",43893,40],["hgjgjvjmvf","Larva",0,40],["yey27373","Larva",53079,100],["крутойсава","Larva",15000,0],["Nom_Nom","Larva",112000,280],["elel","Larva",177976,200],["pleaseopen","Larva",73131,320],["henjejejji","Larva",9831,0],["Bou","Larva",100386,280],["rosaline_","Larva",56500,320],["elijah1263","Larva",30659,20],["LUCAR","Larva",103720,240],["TBA_Rudraa","Larva",0,0]]},{"n":10,"label":"30-11","date":"2026-11-30","m":[["HoDao","Queen",227819,560],["аntkjjjk","Supermajor",190984,560],["Lordgagan","Supermajor",165788,300],["2344333","Major",620572,1600],["antkjjjk","Major",133678,960],["TBA_Rudra","Major",407377,480],["1234pavan","Major",125477,800],["Mr_NoobAnt","Major",165693,410],["Pickky","Major",209979,240],["Nona!!","Major",206474,140],["Rupar","Major",282208,410],["3097694635","Major",270602,0],["XDAnshu","Major",57271,280],["АндрейI","Major",17901,120],["BER5ERKER","Major",13995,40],["SirAkom","Major",0,0],["Agvcfh","Worker",181043,560],["Quasar_","Worker",278198,320],["SinisterSG","Worker",105000,410],["YaJueXd","Worker",126000,320],["cuong45","Worker",109497,120],["HADXuanTr","Worker",119988,620],["atafire","Worker",114529,400],["Veenu","Worker",98293,310],["Im_An_Owl","Worker",174829,320],["zappyyao","Worker",213959,440],["bobsusjj","Worker",153300,310],["xia_","Worker",112059,80],["Hirsti","Worker",178680,480],["Ratikrosh","Worker",35715,120],["Nom_Nom","Worker",91000,320],["elel","Worker",173816,280],["M3T4PH0S1S","Larva",58345,0],["imortabl","Larva",105836,0],["MAHAKAL99","Larva",21167,50],["samseverus","Larva",81621,100],["DimonRed","Larva",107126,410],["bilbyi","Larva",59994,160],["snopia","Larva",80215,240],["tri123ktl","Larva",94641,220],["SonIsChad","Larva",26365,40],["Arquelus","Larva",23000,0],["Pisces","Larva",137997,180],["Gonzok","Larva",18300,160],["Candcnek","Larva",51780,280],["Buzzbuzz66","Larva",45000,0],["невера","Larva",0,0],["Killua_Gon","Larva",0,0],["Yisus636","Larva",102178,160],["thichgaivo","Larva",114438,200],["EmptyVoid","Larva",107645,120],["rahul5665","Larva",30601,40],["Bou","Larva",110797,240],["SantiantsM","Larva",45200,40],["asaplyz","Larva",15000,40],["rosaline_","Larva",58000,200],["SLZR_71","Larva",0,0],["AsiHirsiz","Larva",45997,120],["LUCAR","Larva",93367,120]]},{"n":11,"label":"07-12","date":"2026-12-07","m":[["HoDao","Queen",198152,560],["antkjjjk","Supermajor",207381,1200],["Lordgagan","Supermajor",108852,320],["2344333","Major",720582,1120],["аntkjjjk","Major",334197,960],["1234pavan","Major",164659,800],["Pickky","Major",209979,280],["TBA_Rudra","Major",226925,800],["Mr_NoobAnt","Major",122724,170],["Nona!!","Major",224979,280],["Rupar","Major",310955,300],["3097694635","Major",147390,20],["XDAnshu","Major",50290,80],["АндрейI","Major",19047,240],["BER5ERKER","Major",10588,20],["SirAkom","Major",0,0],["Agvcfh","Worker",153887,560],["SinisterSG","Worker",105000,430],["HADXuanTr","Worker",119988,560],["YaJueXd","Worker",84000,240],["atafire","Worker",199326,480],["Veenu","Worker",109237,270],["DimonRed","Worker",134400,510],["bilbyi","Worker",63992,80],["zappyyao","Worker",222208,560],["Pisces","Worker",175886,130],["bobsusjj","Worker",109600,280],["EmptyVoid","Worker",226521,320],["xia_","Worker",89991,40],["Hirsti","Worker",235131,200],["Nom_Nom","Worker",115000,280],["elel","Worker",111250,360],["Bou","Worker",117407,320],["LUCAR","Worker",119245,280],["M3T4PH0S1S","Larva",59884,100],["imortabl","Larva",115948,320],["samseverus","Larva",110997,200],["MAHAKAL99","Larva",131495,200],["cuong45","Larva",104515,140],["htsh","Larva",103207,160],["_HARDIK_","Larva",31663,20],["SonIsChad","Larva",36604,160],["Fsm_","Larva",75000,200],["snopia","Larva",163619,300],["Yisus636","Larva",106749,240],["Arquelus","Larva",0,0],["tri123ktl","Larva",107371,260],["Gonzok","Larva",56485,120],["Im_An_Owl","Larva",144706,200],["Buzzbuzz66","Larva",100000,0],["AshJ","Larva",335893,450],["Candcnek","Larva",84766,320],["GL89","Larva",0,0],["nukei8","Larva",177500,140],["Xd_Death","Larva",45479,80],["thichgaivo","Larva",146136,440],["rosaline_","Larva",43100,160],["rahul5665","Larva",127721,310]]},{"n":12,"label":"14-12","date":"2026-12-14","m":[["HoDao","Queen",222222,560],["antkjjjk","Supermajor",237434,960],["Lordgagan","Supermajor",105762,280],["2344333","Major",776179,1120],["аntkjjjk","Major",470279,820],["1234pavan","Major",150180,960],["Pickky","Major",209979,280],["TBA_Rudra","Major",164676,640],["Mr_NoobAnt","Major",235821,370],["Nona!!","Major",200015,120],["Rupar","Major",294357,310],["3097694635","Major",54252,200],["XDAnshu","Major",93542,280],["АндрейI","Major",30241,230],["BER5ERKER","Major",8452,0],["SirAkom","Major",0,0],["SinisterSG","Worker",315000,360],["Agvcfh","Worker",269647,560],["HADXuanTr","Worker",129725,520],["samseverus","Worker",125266,160],["imortabl","Worker",183229,400],["cuong45","Worker",178993,120],["YaJueXd","Worker",42000,160],["DimonRed","Worker",133855,400],["atafire","Worker",73487,200],["Veenu","Worker",105000,280],["Im_An_Owl","Worker",104141,470],["bilbyi","Worker",275970,80],["Pisces","Worker",172619,200],["bobsusjj","Worker",133600,280],["zappyyao","Worker",224814,290],["thichgaivo","Worker",227970,280],["snopia","Worker",151952,470],["AshJ","Worker",320226,640],["Buzzbuzz66","Worker",60000,480],["nukei8","Worker",275275,320],["EmptyVoid","Worker",245812,440],["xia_","Worker",99419,40],["Hirsti","Worker",166949,320],["Nom_Nom","Worker",112000,280],["elel","Worker",106235,440],["Bou","Worker",104993,360],["LUCAR","Worker",95703,200],["topmot123","Larva",249991,240],["MAHAKAL99","Larva",89101,440],["Eternity","Larva",110997,190],["htsh","Larva",79405,220],["SonIsChad","Larva",87875,560],["Fsm_","Larva",132777,360],["tri123ktl","Larva",110330,300],["Gonzok","Larva",67404,200],["Yisus636","Larva",67598,160],["Xd_Death","Larva",99269,280],["Candcnek","Larva",76996,360],["pvzfusion","Larva",73126,200],["rahul5665","Larva",106935,280],["DC_ARENA","Larva",34432,80],["derzzik","Larva",114599,240],["Inc162636","Larva",0,40]]},{"n":13,"label":"21-12","date":"2026-12-21","m":[["HoDao","Queen",311615,560],["antkjjjk","Supermajor",249184,960],["Lordgagan","Supermajor",270427,530],["2344333","Major",339537,1280],["аntkjjjk","Major",183521,500],["1234pavan","Major",194725,840],["Agvcfh","Major",386055,310],["Pickky","Major",209979,240],["TBA_Rudra","Major",316261,640],["Mr_NoobAnt","Major",205876,380],["Nona!!","Major",207810,320],["Rupar","Major",375049,640],["3097694635","Major",104960,180],["АндрейI","Major",37827,240],["BER5ERKER","Major",105949,240],["SirAkom","Major",0,0],["SinisterSG","Worker",105000,610],["samseverus","Worker",156156,180],["imortabl","Worker",151872,960],["cuong45","Worker",148002,100],["DimonRed","Worker",129598,600],["Veenu","Worker",162099,330],["atafire","Worker",258845,280],["bilbyi","Worker",239976,100],["nukei8","Worker",341976,370],["Pisces","Worker",203021,500],["bobsusjj","Worker",159698,280],["EmptyVoid","Worker",246165,260],["snopia","Worker",146248,590],["Buzzbuzz66","Worker",100000,0],["thichgaivo","Worker",121136,440],["Im_An_Owl","Worker",174939,260],["zappyyao","Worker",329688,400],["AshJ","Worker",188682,560],["Hirsti","Worker",283658,240],["xia_","Worker",0,0],["Nom_Nom","Worker",96000,360],["elel","Worker",137904,280],["Bou","Worker",146152,600],["LUCAR","Worker",101013,180],["XDAnshu","Worker",31372,80],["renante12","Larva",30512,0],["MAHAKAL99","Larva",167720,210],["HADXuanTr","Larva",97966,160],["SonIsChad","Larva",72692,350],["Fsm_","Larva",136820,320],["Gonzok","Larva",137526,200],["Candcnek","Larva",134305,260],["ws88iikke","Larva",64373,80],["derzzik","Larva",252417,500],["Yisus636","Larva",135363,240],["DC_ARENA","Larva",123713,340],["Xd_Death","Larva",112572,240],["tri123ktl","Larva",105236,320],["pvzfusion","Larva",137070,320],["Demla123","Larva",467246,260],["rahul5665","Larva",94371,280],["asmn","Larva",114800,220]]}],"event":[{"s":7,"ev":["Guess"],"r":[["antkjjjk",0,343,100,500,943,{"Guess":500}],["HoDao",0,226,100,500,826,{"Guess":500}],["2344333",0,546,100,0,646,{}],["аntkjjjk",0,383,100,0,483,{}],["xia_",0,343,100,0,443,{}],["Mr_NoobAnt",0,293,100,0,393,{}],["Agvcfh",0,281,100,0,381,{}],["Veenu",0,133,200,0,333,{}],["bobsusjj",0,187,100,0,287,{}],["1234pavan",0,185,100,0,285,{}],["Rupar",0,175,100,0,275,{}],["TBA_Rudra",0,65,200,0,265,{}],["Pickky",0,164,100,0,264,{}],["zappyyao",0,156,100,0,256,{}],["SinisterSG",0,141,100,0,241,{}],["HADXuanTr",0,140,100,0,240,{}],["Nona!!",0,118,100,0,218,{}],["Ratikrosh",0,117,100,0,217,{}],["XDAnshu",0,113,100,0,213,{}],["Lordgagan",0,109,100,0,209,{}],["derzzik",0,103,100,0,203,{}],["OrekiVN",0,100,100,0,200,{}],["snopia",0,146,0,0,146,{}],["bilbyi",0,116,0,0,116,{}],["LUCAR",0,95,0,0,95,{}],["Bou",0,94,0,0,94,{}],["cuong45",0,93,0,0,93,{}],["Hirsti",0,92,0,0,92,{}],["DimonRed",0,89,0,0,89,{}],["Candcnek",0,85,0,0,85,{}],["SantiantsM",0,79,0,0,79,{}],["drynaj",0,78,0,0,78,{}],["vsgsfsfwfs",0,73,0,0,73,{}],["АндрейI",0,72,0,0,72,{}],["Corrupt!on",0,71,0,0,71,{}],["atafire",0,70,0,0,70,{}],["Nom_Nom",0,66,0,0,66,{}],["snapbigs",0,65,0,0,65,{}],["Gonzok",0,63,0,0,63,{}],["samseverus",0,62,0,0,62,{}],["Im_An_Owl",0,48,0,0,48,{}],["Котейка!",0,44,0,0,44,{}],["BER5ERKER",0,42,0,0,42,{}],["3097694635",0,42,0,0,42,{}],["SonIsChad",0,41,0,0,41,{}],["BEARSTAR",0,35,0,0,35,{}],["guell2015",0,29,0,0,29,{}],["Buzzbuzz66",0,28,0,0,28,{}],["phamlen196",0,21,0,0,21,{}],["sangsjj",0,14,0,0,14,{}],["rosaline_",0,11,0,0,11,{}],["Xd_Death",0,10,0,0,10,{}],["elel",0,10,0,0,10,{}],["Birjot",0,9,0,0,9,{}],["Аpocalypse",0,0,0,0,0,{}],["suhas1",0,0,0,0,0,{}],["AsadHaider",0,0,0,0,0,{}],["SirAkom",0,0,0,0,0,{}]]},{"s":8,"ev":["Guess"],"r":[["2344333",646,693,100,500,1939,{"Guess":500}],["antkjjjk",943,365,100,500,1908,{"Guess":500}],["HoDao",826,238,100,0,1164,{}],["TBA_Rudra",265,604,200,0,1069,{}],["Mr_NoobAnt",393,490,100,0,983,{}],["аntkjjjk",483,391,100,0,974,{}],["xia_",443,268,100,0,811,{}],["Agvcfh",381,211,100,0,692,{}],["Rupar",275,260,100,0,635,{}],["Veenu",333,128,100,0,561,{}],["SinisterSG",241,117,200,0,558,{}],["Pickky",264,164,100,0,528,{}],["zappyyao",256,120,100,0,476,{}],["Ratikrosh",217,130,100,0,447,{}],["1234pavan",285,149,0,0,434,{}],["Nona!!",218,115,100,0,433,{}],["Hirsti",92,236,100,0,428,{}],["bobsusjj",287,137,0,0,424,{}],["Lordgagan",209,107,100,0,416,{}],["atafire",70,202,100,0,372,{}],["YaJueXd",0,207,100,0,307,{}],["cuong45",93,106,100,0,299,{}],["derzzik",203,69,0,0,272,{}],["XDAnshu",213,48,0,0,261,{}],["OrekiVN",200,59,0,0,259,{}],["lirfi",0,118,100,0,218,{}],["pleaseopen",0,108,100,0,208,{}],["snopia",146,61,0,0,207,{}],["Bou",94,96,0,0,190,{}],["Nom_Nom",66,97,0,0,163,{}],["Gonzok",63,97,0,0,160,{}],["bilbyi",116,42,0,0,158,{}],["DimonRed",89,68,0,0,157,{}],["LUCAR",95,56,0,0,151,{}],["vsgsfsfwfs",73,71,0,0,144,{}],["samseverus",62,81,0,0,143,{}],["Corrupt!on",71,71,0,0,142,{}],["SantiantsM",79,63,0,0,142,{}],["АндрейI",72,53,0,0,125,{}],["elel",10,79,0,0,89,{}],["Xd_Death",10,66,0,0,76,{}],["rosaline_",11,62,0,0,73,{}],["3097694635",42,26,0,0,68,{}],["Pisces",0,60,0,0,60,{}],["Buzzbuzz66",28,27,0,0,55,{}],["Oniii_Chan",0,49,0,0,49,{}],["BER5ERKER",42,7,0,0,49,{}],["Quasar_",0,46,0,0,46,{}],["dhsj",0,36,0,0,36,{}],["phamlen196",21,7,0,0,28,{}],["EmptyVoid",0,24,0,0,24,{}],["elijah1263",0,8,0,0,8,{}],["zamjake126",0,0,0,0,0,{}],["SirAkom",0,0,0,0,0,{}]]},{"s":9,"ev":["Guess","Coop","Rank"],"r":[["2344333",1939,750,100,1200,3989,{"Rank":1200}],["TBA_Rudra",1069,542,100,1500,3211,{"Rank":1500}],["antkjjjk",1908,362,100,800,3170,{"Rank":800}],["Mr_NoobAnt",983,459,100,1000,2542,{"Rank":1000}],["HoDao",1164,252,200,800,2416,{"Rank":800}],["Agvcfh",692,200,100,800,1792,{"Rank":800}],["Pickky",528,142,100,800,1570,{"Rank":800}],["1234pavan",434,183,0,900,1517,{"Rank":900}],["YaJueXd",307,165,100,900,1472,{"Coop":100,"Rank":800}],["аntkjjjk",974,355,100,0,1429,{}],["Lordgagan",416,104,200,600,1320,{"Coop":100,"Rank":500}],["samseverus",143,129,100,900,1272,{"Rank":900}],["Hirsti",428,171,100,500,1199,{"Rank":500}],["xia_",811,119,100,0,1030,{}],["Rupar",635,181,100,0,916,{}],["Veenu",561,120,200,0,881,{}],["DimonRed",157,116,100,500,873,{"Rank":500}],["cuong45",299,58,0,500,857,{"Rank":500}],["SinisterSG",558,144,100,0,802,{}],["LUCAR",151,92,0,500,743,{"Rank":500}],["vsgsfsfwfs",144,73,0,500,717,{"Rank":500}],["zappyyao",476,123,100,0,699,{}],["АндрейI",125,45,0,500,670,{"Rank":500}],["bobsusjj",424,129,100,0,653,{}],["Nona!!",433,118,100,0,651,{}],["Xd_Death",76,60,0,500,636,{"Rank":500}],["Buzzbuzz66",55,64,0,500,619,{"Rank":500}],["3097694635",68,39,0,500,607,{"Rank":500}],["atafire",372,133,100,0,605,{}],["Ratikrosh",447,95,0,0,542,{}],["XDAnshu",261,76,0,200,537,{"Guess":200}],["Quasar_",46,190,200,0,436,{}],["Alex_pro",0,114,200,100,414,{"Coop":100}],["Nom_Nom",163,103,100,0,366,{}],["elel",89,120,100,0,309,{}],["EmptyVoid",24,184,100,0,308,{}],["pleaseopen",208,91,0,0,299,{}],["snopia",207,89,0,0,296,{}],["Bou",190,97,0,0,287,{}],["Oniii_Chan",49,133,100,0,282,{}],["derzzik",272,7,0,0,279,{}],["Pisces",60,103,100,0,263,{}],["Nell911",0,112,100,0,212,{}],["bilbyi",158,54,0,0,212,{}],["Gonzok",160,44,0,0,204,{}],["SantiantsM",142,28,0,0,170,{}],["rosaline_",73,84,0,0,157,{}],["BER5ERKER",49,36,0,0,85,{}],["yey27373",0,43,0,0,43,{}],["elijah1263",8,18,0,0,26,{}],["крутойсава",0,7,0,0,7,{}],["hgjgjvjmvf",0,7,0,0,7,{}],["henjejejji",0,4,0,0,4,{}],["SirAkom",0,0,0,0,0,{}],["TBA_Rudraa",0,0,0,0,0,{}],["jdidjxgsjs",0,0,0,0,0,{}]]},{"s":10,"ev":["Guess","Coop"],"r":[["2344333",3989,581,100,200,4870,{"Coop":200}],["TBA_Rudra",3211,279,100,0,3590,{}],["antkjjjk",3170,235,150,0,3555,{}],["Mr_NoobAnt",2542,152,150,200,3044,{"Coop":200}],["HoDao",2416,208,150,0,2774,{}],["Agvcfh",1792,186,100,0,2078,{}],["1234pavan",1517,202,100,0,1819,{}],["Pickky",1570,142,100,0,1812,{}],["YaJueXd",1472,117,200,0,1789,{}],["аntkjjjk",1429,190,100,0,1719,{}],["Lordgagan",1320,132,100,0,1552,{}],["Hirsti",1199,170,100,0,1469,{}],["samseverus",1272,56,0,0,1328,{}],["Rupar",916,207,150,0,1273,{}],["SinisterSG",802,123,200,0,1125,{}],["DimonRed",873,124,100,0,1097,{}],["xia_",1030,67,0,0,1097,{}],["Veenu",881,102,100,0,1083,{}],["zappyyao",699,180,100,100,1079,{"Coop":100}],["cuong45",857,73,0,100,1030,{"Coop":100}],["atafire",605,125,150,0,880,{}],["Nona!!",651,123,100,0,874,{}],["3097694635",607,128,100,0,835,{}],["LUCAR",743,65,0,0,808,{}],["bobsusjj",653,128,0,0,781,{}],["Quasar_",436,189,100,0,725,{}],["XDAnshu",537,77,0,100,714,{"Guess":100}],["АндрейI",670,29,0,0,699,{}],["Buzzbuzz66",619,21,0,0,640,{}],["Ratikrosh",542,38,0,0,580,{}],["Nom_Nom",366,100,100,0,566,{}],["elel",309,132,100,0,541,{}],["Bou",287,95,0,0,382,{}],["EmptyVoid",308,72,0,0,380,{}],["snopia",296,81,0,0,377,{}],["Pisces",263,97,0,0,360,{}],["HADXuanTr",0,167,150,0,317,{}],["Im_An_Owl",0,140,150,0,290,{}],["bilbyi",212,57,0,0,269,{}],["Gonzok",204,37,0,0,241,{}],["rosaline_",157,63,0,0,220,{}],["SantiantsM",170,28,0,0,198,{}],["BER5ERKER",85,13,0,0,98,{}],["thichgaivo",0,90,0,0,90,{}],["tri123ktl",0,84,0,0,84,{}],["Yisus636",0,77,0,0,77,{}],["Candcnek",0,74,0,0,74,{}],["imortabl",0,50,0,0,50,{}],["AsiHirsiz",0,43,0,0,43,{}],["M3T4PH0S1S",0,27,0,0,27,{}],["rahul5665",0,21,0,0,21,{}],["SonIsChad",0,19,0,0,19,{}],["MAHAKAL99",0,19,0,0,19,{}],["asaplyz",0,14,0,0,14,{}],["Arquelus",0,10,0,0,10,{}],["Killua_Gon",0,0,0,0,0,{}],["SLZR_71",0,0,0,0,0,{}],["невера",0,0,0,0,0,{}],["SirAkom",0,0,0,0,0,{}]]},{"s":11,"ev":["Coop"],"r":[["2344333",4870,543,100,100,5613,{"Coop":100}],["TBA_Rudra",3590,250,200,0,4040,{}],["antkjjjk",3555,313,100,0,3968,{}],["Mr_NoobAnt",3044,88,0,100,3232,{"Coop":100}],["HoDao",2774,194,200,0,3168,{}],["Agvcfh",2078,173,200,0,2451,{}],["1234pavan",1819,221,150,0,2190,{}],["аntkjjjk",1719,330,100,0,2149,{}],["Pickky",1812,149,100,0,2061,{}],["YaJueXd",1789,82,0,0,1871,{}],["Lordgagan",1552,108,100,100,1860,{"Coop":100}],["Rupar",1273,201,200,100,1774,{"Coop":100}],["Hirsti",1469,147,100,0,1716,{}],["SinisterSG",1125,126,200,100,1551,{"Coop":100}],["samseverus",1328,88,0,0,1416,{}],["zappyyao",1079,205,100,0,1384,{}],["DimonRed",1097,155,100,0,1352,{}],["atafire",880,180,150,100,1310,{"Coop":100}],["Veenu",1083,100,100,0,1283,{}],["xia_",1097,49,0,0,1146,{}],["Nona!!",874,157,100,0,1131,{}],["cuong45",1030,74,0,0,1104,{}],["LUCAR",808,106,100,0,1014,{}],["bobsusjj",781,102,100,0,983,{}],["3097694635",835,73,0,0,908,{}],["Nom_Nom",566,104,150,0,820,{}],["elel",541,117,150,0,808,{}],["XDAnshu",714,38,0,0,752,{}],["АндрейI",699,51,0,0,750,{}],["EmptyVoid",380,165,150,0,695,{}],["Buzzbuzz66",640,47,0,0,687,{}],["HADXuanTr",317,157,200,0,674,{}],["snopia",377,131,150,0,658,{}],["Pisces",360,106,100,0,566,{}],["Im_An_Owl",290,104,150,0,544,{}],["Bou",382,113,0,0,495,{}],["AshJ",0,240,200,0,440,{}],["thichgaivo",90,148,100,0,338,{}],["bilbyi",269,44,0,0,313,{}],["Gonzok",241,48,0,0,289,{}],["rosaline_",220,49,0,0,269,{}],["imortabl",50,112,100,0,262,{}],["rahul5665",21,116,100,0,237,{}],["nukei8",0,109,100,0,209,{}],["tri123ktl",84,97,0,0,181,{}],["Candcnek",74,97,0,0,171,{}],["Yisus636",77,93,0,0,170,{}],["MAHAKAL99",19,98,0,0,117,{}],["BER5ERKER",98,8,0,0,106,{}],["htsh",0,77,0,0,77,{}],["M3T4PH0S1S",27,46,0,0,73,{}],["Fsm_",0,71,0,0,71,{}],["SonIsChad",19,46,0,0,65,{}],["Xd_Death",0,35,0,0,35,{}],["_HARDIK_",0,18,0,0,18,{}],["Arquelus",10,0,0,0,10,{}],["SirAkom",0,0,0,0,0,{}],["GL89",0,0,0,0,0,{}]]},{"s":12,"ev":["Coop"],"r":[["2344333",5613,569,100,0,6282,{}],["TBA_Rudra",4040,192,200,200,4632,{"Coop":200}],["antkjjjk",3968,284,100,0,4352,{}],["Mr_NoobAnt",3232,178,150,200,3760,{"Coop":200}],["HoDao",3168,205,200,50,3623,{"Coop":50}],["Agvcfh",2451,228,100,0,2779,{}],["аntkjjjk",2149,370,100,50,2669,{"Coop":50}],["1234pavan",2190,242,100,0,2532,{}],["Pickky",2061,149,150,0,2360,{}],["Lordgagan",1860,100,150,100,2210,{"Coop":100}],["Rupar",1774,195,100,50,2119,{"Coop":50}],["Hirsti",1716,136,150,0,2002,{}],["YaJueXd",1871,48,0,0,1919,{}],["SinisterSG",1551,214,100,0,1865,{}],["zappyyao",1384,158,100,100,1742,{"Coop":100}],["DimonRed",1352,135,100,0,1587,{}],["samseverus",1416,88,0,0,1504,{}],["Veenu",1283,100,100,0,1483,{}],["atafire",1310,70,0,0,1380,{}],["Nona!!",1131,116,100,0,1347,{}],["cuong45",1104,106,100,0,1310,{}],["bobsusjj",983,113,150,0,1246,{}],["xia_",1146,54,0,0,1200,{}],["LUCAR",1014,81,0,0,1095,{}],["elel",808,129,150,0,1087,{}],["Nom_Nom",820,103,100,0,1023,{}],["EmptyVoid",695,195,100,0,990,{}],["HADXuanTr",674,154,150,0,978,{}],["3097694635",908,61,0,0,969,{}],["snopia",658,156,100,0,914,{}],["Buzzbuzz66",687,114,100,0,901,{}],["AshJ",440,266,150,0,856,{}],["XDAnshu",752,94,0,0,846,{}],["Im_An_Owl",544,133,150,0,827,{}],["АндрейI",750,55,0,0,805,{}],["Pisces",566,117,100,0,783,{}],["Bou",495,114,0,0,609,{}],["thichgaivo",338,158,100,0,596,{}],["imortabl",262,158,150,0,570,{}],["bilbyi",313,145,100,0,558,{}],["nukei8",209,188,100,0,497,{}],["rahul5665",237,100,100,0,437,{}],["MAHAKAL99",117,121,150,0,388,{}],["tri123ktl",181,106,100,0,387,{}],["Candcnek",171,100,100,0,371,{}],["Gonzok",289,67,0,0,356,{}],["topmot123",0,161,150,0,311,{}],["SonIsChad",65,141,100,0,306,{}],["Fsm_",71,127,100,0,298,{}],["Yisus636",170,60,0,0,230,{}],["htsh",77,77,0,0,154,{}],["Xd_Death",35,97,0,0,132,{}],["BER5ERKER",106,4,0,0,110,{}],["derzzik",0,97,0,0,97,{}],["Eternity",0,86,0,0,86,{}],["pvzfusion",0,70,0,0,70,{}],["DC_ARENA",0,30,0,0,30,{}],["Inc162636",0,7,0,0,7,{}],["SirAkom",0,0,0,0,0,{}]]},{"s":13,"ev":[],"r":[["2344333",6282,390,200,275,7147,{"Coop":275}],["Rupar",2119,292,100,0,2511,{}],["antkjjjk",4352,290,100,0,4742,{}],["Demla123",0,268,100,0,368,{}],["TBA_Rudra",4632,264,200,0,5096,{}],["HoDao",3623,248,200,200,4271,{"Coop":200}],["imortabl",570,243,150,200,1163,{"Guess":200}],["1234pavan",2532,242,100,0,2874,{}],["Agvcfh",2779,239,100,0,3118,{}],["nukei8",497,228,100,0,825,{}],["zappyyao",1742,228,100,0,2070,{}],["Lordgagan",2210,223,100,0,2533,{}],["derzzik",97,209,150,0,456,{}],["AshJ",856,189,100,0,1145,{}],["Pisces",783,185,100,0,1068,{}],["Hirsti",2002,177,100,0,2279,{}],["Bou",609,176,0,0,785,{}],["аntkjjjk",2669,176,100,0,2945,{}],["snopia",914,174,100,0,1188,{}],["atafire",1380,173,150,0,1703,{}],["DimonRed",1587,168,100,0,1855,{}],["Mr_NoobAnt",3760,165,150,275,4350,{"Coop":275}],["EmptyVoid",990,163,100,0,1253,{}],["SinisterSG",1865,158,200,0,2223,{}],["Nona!!",1347,156,100,0,1603,{}],["Pickky",2360,142,100,0,2602,{}],["thichgaivo",596,136,150,0,882,{}],["Veenu",1483,136,100,0,1719,{}],["bilbyi",558,132,100,0,790,{}],["Im_An_Owl",827,129,200,0,1156,{}],["bobsusjj",1246,126,0,0,1372,{}],["pvzfusion",70,122,100,0,292,{}],["Fsm_",298,122,150,0,570,{}],["DC_ARENA",30,119,0,0,149,{}],["MAHAKAL99",388,117,100,0,605,{}],["elel",1087,115,100,0,1302,{}],["Candcnek",371,110,150,0,631,{}],["Nom_Nom",1023,110,100,0,1233,{}],["Yisus636",230,107,100,0,437,{}],["tri123ktl",387,107,100,0,594,{}],["samseverus",1504,106,100,0,1710,{}],["Gonzok",356,101,0,0,457,{}],["SonIsChad",306,97,0,0,403,{}],["Xd_Death",132,96,0,0,228,{}],["rahul5665",437,94,0,0,531,{}],["asmn",0,93,0,0,93,{}],["BER5ERKER",110,93,0,0,203,{}],["cuong45",1310,88,0,0,1398,{}],["3097694635",969,82,0,0,1051,{}],["LUCAR",1095,80,0,0,1175,{}],["HADXuanTr",978,75,0,0,1053,{}],["АндрейI",805,60,0,0,865,{}],["Buzzbuzz66",901,47,0,0,948,{}],["ws88iikke",0,44,0,0,44,{}],["XDAnshu",846,29,0,0,875,{}],["renante12",0,14,0,0,14,{}],["xia_",1200,0,0,0,1200,{}],["SirAkom",0,0,0,0,0,{}]]}],"boss":{}}</script>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion: reduce)").matches,
+wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,200):ms)),
+fmt=n=>n.toLocaleString("en-US"),
+ab=n=>n>=1e6?(n/1e6).toFixed(1).replace(".0","")+"M":n>=1e3?Math.round(n/1e3)+"K":""+n,
+MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+/* interaction lock + right-click block */
+let locked=false;const lk=$("#lock");
+function lock(){locked=true;lk.style.display="block";if(document.activeElement)document.activeElement.blur()}
+function unlock(){locked=false;lk.style.display="none"}
+["keydown","keyup","keypress"].forEach(k=>addEventListener(k,e=>{if(locked){e.preventDefault();e.stopPropagation()}},true));
+addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("selectstart",e=>{const t=e.target.nodeType===1?e.target:e.target.parentElement;if(!t||!t.closest("input,textarea"))e.preventDefault()});
+addEventListener("dragstart",e=>e.preventDefault());
+/* donate view */
+const DATA=JSON.parse($("#season-data").textContent),WK=DATA.weeks,NW=WK.length,PLAN=DATA.weeksPlanned,
+RANKS=["Queen","Supermajor","Major","Worker","Larva"],RO={Larva:0,Worker:1,Major:2,Supermajor:3,Queen:4},
+dn=n=>DATA.display[n]||n,
+esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+fold=t=>t.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase(),
+rng=w=>{const s=new Date(Date.UTC(2026,8,21+7*(w-1))),e=new Date(s.getTime()+6*864e5),f=d=>d.getUTCDate()+" "+MO[d.getUTCMonth()];return"Week "+w+" · "+f(s)+" – "+f(e)},
+nf=v=>v==null?"–":fmt(Math.round(v)),
+quotaOf=n=>DATA.quota?{rss:DATA.quota.rss,bphd:n<=DATA.quota.bphd.upToWeek?DATA.quota.bphd.early:DATA.quota.bphd.late}:null;
+const sel=new Set(NW?[NW]:[]),ranksOn=new Set(),q=$("#q"),tick=$("#rtick"),rbox=$("#range"),rf=$("#rf"),rt=$("#rt");
+const selM=new Set();let vis=[];
+/* week chips (multi-select, any combination) */
+const chipEls=[];
+for(let w=1;w<=PLAN;w++){const b=document.createElement("button");b.type="button";b.className="chip";const ok=w<=NW;if(!ok)b.setAttribute("aria-disabled","true");
+ b.innerHTML="Week "+w+'<span class="tip">'+rng(w)+"</span>";
+ b.onclick=()=>{if(!ok)return;if(tick.checked)setTick(false);sel.has(w)?sel.delete(w):sel.add(w);chipEls.forEach(c=>c.classList.remove("show"));b.classList.add("show");syncChips();render()};
+ chipEls.push(b);$("#chips").append(b)}
+function syncChips(){chipEls.forEach((c,i)=>{const on=sel.has(i+1);c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})}
+/* range tick */
+for(let w=1;w<=NW;w++){rf.add(new Option("Week "+w,w));rt.add(new Option("Week "+w,w))}
+rf.value=1;rt.value=NW;
+if(!NW)tick.disabled=true;
+function setTick(on){tick.checked=on;rbox.hidden=!on}
+function applyRange(){const a=+rf.value,b=+rt.value;sel.clear();for(let w=Math.min(a,b);w<=Math.max(a,b);w++)sel.add(w);chipEls.forEach(c=>c.classList.remove("show"));syncChips();render()}
+tick.onchange=()=>{rbox.hidden=!tick.checked;if(tick.checked)applyRange()};
+rf.onchange=()=>{if(+rf.value>+rt.value)rt.value=rf.value;if(tick.checked)applyRange()};
+rt.onchange=()=>{if(+rt.value<+rf.value)rf.value=rt.value;if(tick.checked)applyRange()};
+/* rank funnels */
+const FUN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>',funEls=[];
+RANKS.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="fun";b.setAttribute("aria-pressed","false");b.innerHTML=FUN+r;
+ b.onclick=()=>{ranksOn.has(r)?ranksOn.delete(r):ranksOn.add(r);syncFun();render()};funEls.push([r,b]);$("#funnels").append(b)});
+function syncFun(){const lock=q.value.trim()!=="";funEls.forEach(([r,b])=>{b.setAttribute("aria-pressed",ranksOn.has(r));b.disabled=lock})}
+q.oninput=()=>{if(q.value.trim()!=="")ranksOn.clear();syncFun();render()};
+/* table */
+function weeksUsed(){if(!NW)return[];return sel.size&&sel.size<NW?[...sel].sort((a,b)=>a-b):WK.map(w=>w.n)}
+function members(ws){const maps=ws.map(n=>new Map(WK[n-1].m.map(r=>[r[0],r]))),last=maps[maps.length-1];
+ return[...last.keys()].filter(nm=>maps.every(m=>m.has(nm))).map(nm=>{const rs=maps.map(m=>m.get(nm)),f=i=>{const v=rs.map(r=>r[i]).filter(x=>x!=null);return v.length?[v.reduce((a,b)=>a+b,0),v.length]:[null,0]},
+  R=f(2),B=f(3);return{name:nm,rank:last.get(nm)[1],rss:R[0],bphd:B[0],ar:R[0]==null?null:R[0]/R[1],ab:B[0]==null?null:B[0]/B[1]}})}
+function render(){
+ if(!NW){$("#dmeta").textContent="No data yet.";$("#th").innerHTML="";$("#tb").innerHTML='<tr><td class="empty" colspan="6">No weekly data has been added yet.</td></tr>';vis=[];drawChart();return}
+ const ws=weeksUsed(),multi=ws.length>1,all=members(ws);let list=all;const t=fold(q.value.trim());
+ if(t)list=all.filter(m=>fold(dn(m.name)).includes(t)||fold(m.name).includes(t));
+ else if(ranksOn.size&&ranksOn.size<RANKS.length)list=all.filter(m=>ranksOn.has(m.rank));
+ if(multi)list=list.slice().sort((a,b)=>RO[b.rank]-RO[a.rank]||(b.ar??-1)-(a.ar??-1));
+ vis=list;{const vn=new Set(list.map(m=>m.name));[...selM].forEach(n=>vn.has(n)||selM.delete(n))}
+ const tra=(m,i)=>` data-i="${i}" tabindex="0" aria-selected="${selM.has(m.name)}"${selM.has(m.name)?' class="sel"':""}`;
+ const allSel=sel.size===0||sel.size===NW;
+ const label=!multi?"Week "+ws[0]:allSel?"All "+NW+" weeks":"Weeks "+ws.join(", ");
+ $("#dmeta").textContent=label+" · "+(multi?"members present in every selected week · averages are per week":"all members in the clan that week")+" · showing "+list.length+" of "+all.length;
+ $("#th").innerHTML=multi?'<tr><th>Member</th><th>Rank</th><th class="n">Avg RSS</th><th class="n">Avg BP+HD</th><th class="n">Total RSS</th><th class="n">Total BP+HD</th></tr>':'<tr><th>Member</th><th>Rank</th><th class="n">RSS</th><th class="n">BP+HD</th></tr>';
+ $("#tb").innerHTML=list.length?list.map((m,i)=>multi?`<tr${tra(m,i)}><td>${esc(dn(m.name))}</td><td data-l="Rank">${m.rank}</td><td class="n" data-l="Avg RSS">${nf(m.ar)}</td><td class="n" data-l="Avg BP+HD">${nf(m.ab)}</td><td class="n" data-l="Total RSS">${nf(m.rss)}</td><td class="n" data-l="Total BP+HD">${nf(m.bphd)}</td></tr>`
+  :`<tr${tra(m,i)}><td>${esc(dn(m.name))}</td><td data-l="Rank">${m.rank}</td><td class="n" data-l="RSS">${nf(m.rss)}</td><td class="n" data-l="BP+HD">${nf(m.bphd)}</td></tr>`).join(""):'<tr><td class="empty" colspan="6">No members match.</td></tr>';drawChart()}
+/* row selection -> chart */
+function togg(tr){if(!tr||tr.dataset.i==null)return;const m=vis[+tr.dataset.i],on=!selM.has(m.name);on?selM.add(m.name):selM.delete(m.name);tr.classList.toggle("sel",on);tr.setAttribute("aria-selected",on);drawChart()}
+$("#tb").onclick=e=>togg(e.target.closest("tr"));
+$("#tb").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("tr[data-i]")){e.preventDefault();togg(e.target)}};
+$("#cclear").onclick=()=>{selM.clear();render()};
+/* chart: two bars per week (RSS, BP+HD), height = value / quota; only the selected weeks; group = selected members, else the whole list */
+const cs=$("#chs");let PT=[];
+function drawChart(){
+ if(!NW){cs.innerHTML="";$("#ccap").textContent="";$("#cclear").hidden=true;$("#rd").textContent="";return}
+ const ws=weeksUsed(),grp=new Set(selM.size?[...selM]:vis.map(m=>m.name));
+ PT=ws.map(n=>{const rows=WK[n-1].m.filter(r=>grp.has(r[0])),av=i=>{const v=rows.map(r=>r[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null},qo=quotaOf(n)||{};return{n,r:av(2),b:av(3),qr:qo.rss,qb:qo.bphd,k:rows.length}});
+ if(!DATA.quota){const mr=Math.max(0,...PT.map(c=>c.r||0))||1,mb=Math.max(0,...PT.map(c=>c.b||0))||1;PT.forEach(c=>{c.qr=mr;c.qb=mb})}   /* no quota configured: each series is scaled to its own highest week */
+ const N=PT.length,mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,
+  rr=PT.filter(c=>c.r!=null).map(c=>c.r/c.qr),bb=PT.filter(c=>c.b!=null).map(c=>c.b/c.qb),
+  avR=mean(PT.filter(c=>c.r!=null).map(c=>c.r)),avB=mean(PT.filter(c=>c.b!=null).map(c=>c.b)),mR=mean(rr),mB=mean(bb),
+  mx=Math.max(1.25,...rr.map(x=>x*1.08),...bb.map(x=>x*1.08)),H=150,Y=180,yy=r=>Y-r/mx*H,
+  W=Math.max(480,28+92+N*52),P=(W-28-92)/N,LX=W-92;
+ let h=DATA.quota?`<line x1="6" x2="${LX-6}" y1="${yy(1)}" y2="${yy(1)}"/>`:"";
+ PT.forEach((c,i)=>{const x=14+i*P+(P-52)/2;[[c.r,c.qr,"r",x+2],[c.b,c.qb,"b",x+26]].forEach(([v,qv,k,xx])=>{const bh=v==null?0:Math.max(v/qv/mx*H,1);
+  h+=`<rect class="${k==="b"?"bp":""}" tabindex="0" data-i="${i}" data-k="${k}" x="${xx}" y="${Y-bh}" width="22" height="${bh}" rx="3"/><text x="${xx+11}" y="${Y-bh-5}" text-anchor="middle">${v==null?"–":ab(Math.round(v))}</text>`});
+  h+=`<text x="${x+26}" y="200" text-anchor="middle">W${c.n}</text>`});
+ const L=DATA.quota?[{y:yy(1),t:"Quota",c:"tq"}]:[];
+ if(mR!=null)L.push({y:yy(mR),t:"RSS avg "+ab(Math.round(avR)),c:"tr",l:"lr"});
+ if(mB!=null)L.push({y:yy(mB),t:"BP+HD avg "+ab(Math.round(avB)),c:"tg",l:"lb"});
+ L.sort((a,b)=>a.y-b.y);let last=-99;
+ L.forEach(o=>{if(o.l)h+=`<line class="${o.l}" x1="6" x2="${LX-6}" y1="${o.y}" y2="${o.y}"/>`;const ty=Math.max(o.y+3,last+12);last=ty;h+=`<text class="ln ${o.c}" x="${LX}" y="${ty}">${o.t}</text>`});
+ cs.setAttribute("viewBox",`0 0 ${W} 220`);cs.style.minWidth=Math.min(W,620)+"px";cs.style.maxWidth=Math.round(W*1.6)+"px";cs.innerHTML=h;
+ const allSel=sel.size===0||sel.size===NW,wl=ws.length===1?"Week "+ws[0]:allSel?"All "+NW+" weeks":"Weeks "+ws.join(", "),
+  who=selM.size===1?dn([...selM][0]):selM.size>1?selM.size+" selected members (average per member)":"Whole list: "+vis.length+" member"+(vis.length===1?"":"s")+" (average per member)";
+ $("#ccap").textContent=wl+" · "+who;$("#cclear").hidden=!selM.size;$("#rd").textContent=""}
+function readBar(r){cs.querySelectorAll("rect").forEach(x=>x.classList.remove("on"));r.classList.add("on");const c=PT[r.dataset.i],rss=r.dataset.k==="r",v=rss?c.r:c.b,qv=rss?c.qr:c.qb;
+ $("#rd").textContent=v==null?"Week "+c.n+" · no data":"Week "+c.n+" · "+(rss?"RSS":"BP+HD")+" "+(c.k>1?"average ":"")+fmt(Math.round(v))+(c.k>1?" per member":"")+(DATA.quota?" ("+Math.round(v/qv*100)+"% of the "+fmt(qv)+" quota)":"")}
+cs.onclick=e=>{const r=e.target.closest("rect");if(r)readBar(r)};
+cs.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("rect")){e.preventDefault();readBar(e.target)}};
+{const q=DATA.quota;$("#csub").textContent=q?"Average per member, for the weeks selected above. Bar height shows progress toward each week's quota, not the raw amount. Click a bar to see the exact value.":"Average per member, for the weeks selected above. RSS and BP+HD are each scaled to their own highest week so both fit one chart. Click a bar to see the exact value.";
+$("#lgq").hidden=!q;if(q)$("#lgq").textContent="Dashed line = quota (RSS "+ab(q.rss)+"; BP+HD "+(q.bphd.early===q.bphd.late?q.bphd.early:q.bphd.early+" in weeks 1–"+q.bphd.upToWeek+", "+q.bphd.late+" from week "+(q.bphd.upToWeek+1))+")"}
+syncChips();syncFun();render();
+/* honor board, tombstones and home cards - all computed from the same weekly data */
+const byName=(a,b)=>fold(dn(a)).localeCompare(fold(dn(b)))||(a<b?-1:1),
+ EPI=["Brief was the march, honored the step.","Their post stands empty; their service is not forgotten.","Where they served, the line held.","Loyalty, remembered without end.","The colony remembers everyone who stood beside it.","Gone from the ranks, never from the story.","The march goes on, and their name goes with it.","Rest easy, soldier. The colony keeps your place."],
+ epi=(n,i)=>(DATA.epitaphs&&DATA.epitaphs[n])||EPI[i%EPI.length];
+function honorNames(){if(!NW)return[];const c=new Map();WK.forEach(w=>new Set(w.m.map(r=>r[0])).forEach(n=>c.set(n,(c.get(n)||0)+1)));return[...c].filter(x=>x[1]===NW).map(x=>x[0]).sort(byName)}
+function tombList(){const o=new Map();WK.forEach(w=>w.m.forEach(r=>{let t=o.get(r[0]);if(!t)o.set(r[0],t={name:r[0],first:w.n,last:w.n,peak:-1});t.last=w.n;t.peak=Math.max(t.peak,RO[r[1]]??-1)}));
+ return[...o.values()].filter(t=>t.peak>=RO.Major&&t.last<NW).sort((a,b)=>a.last-b.last||a.first-b.first||byName(a.name,b.name))}
+const mean=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+(function(){
+ const hon=honorNames(),prov=NW<PLAN,none=!NW;
+ $("#hb1").hidden=$("#hb2").hidden=none||!prov;
+ $("#hsub").textContent=none?"No data yet.":prov?"Members present in every week so far ("+NW+" of "+PLAN+"). The list is final after week "+PLAN+".":"Members present for the entire season.";
+ const empty='<span style="opacity:1;animation:none">'+(none?"No data yet.":"Nobody has been present every week.")+"</span>";
+ $("#hn1").innerHTML=hon.length?hon.map((n,i)=>`<span style="animation-delay:${i*60}ms">${esc(dn(n))}</span>`).join(""):empty;
+ $("#hn2").innerHTML=hon.length?hon.map(n=>`<span style="opacity:1;animation:none">${esc(dn(n))}</span>`).join(""):empty;
+ const tb=tombList();
+ $("#tombs").innerHTML=tb.length?tb.map((t,i)=>`<div class="tomb"><h3>${esc(dn(t.name))}</h3><div class="rk">${RANKS[4-t.peak]}</div><div class="tm">${t.first===t.last?"Week "+t.first:"Week "+t.first+" – Week "+t.last}</div><em>“${esc(epi(t.name,i))}”</em></div>`).join(""):`<p class="empty">${none?"No data yet.":"Nobody has been laid to rest yet."}</p>`;
+ $("#hbs").textContent=none?"No data yet":hon.length+" member"+(hon.length===1?"":"s")+(prov?" · so far":" · full season");
+ $("#tms").textContent=none?"No data yet":tb.length?tb.length+" in memory":"Nobody yet";
+ const all=WK.flatMap(w=>w.m),r=mean(all.map(x=>x[2])),b=mean(all.map(x=>x[3]));
+ $("#avr").textContent=r==null?"–":fmt(Math.round(r));$("#avb").textContent=b==null?"–":fmt(Math.round(b));
+})();
 
-            useEffect(() => {
-                const f = activeSection === "All" ? questions : questions.filter(q => q.section === activeSection);
-                setFiltered(f);
-            }, [activeSection]);
-
-            function startQuiz() {
-                const f = activeSection === "All" ? questions : questions.filter(q => q.section === activeSection);
-                const s = [...f].sort(() => Math.random() - 0.5);
-                setShuffled(s);
-                setCurrent(0);
-                setSelected(null);
-                setAnswers({});
-                setRevealed(false);
-                setMode("quiz");
-            }
-
-            function handleSelect(idx) {
-                if (revealed) return;
-                setSelected(idx);
-                setRevealed(true);
-                setAnswers(prev => ({ ...prev, [shuffled[current].id]: idx }));
-            }
-
-            function nextQ() {
-                if (current < shuffled.length - 1) {
-                    setCurrent(c => c + 1);
-                    setSelected(null);
-                    setRevealed(false);
-                } else {
-                    setMode("results");
-                }
-            }
-
-            function startReview() {
-                setReviewIdx(0);
-                setMode("review");
-            }
-
-            const q = shuffled[current];
-            const rq = shuffled[reviewIdx];
-            const correctCount = shuffled.filter(q => answers[q.id] === q.answer).length;
-            const pct = shuffled.length ? Math.round((correctCount / shuffled.length) * 100) : 0;
-            const curSection = mode === "quiz" && q ? q.section : mode === "review" && rq ? rq.section : activeSection;
-            const colors = curSection !== "All" ? getColors(curSection) : defaultColors;
-
-            const S = {
-                app: { minHeight: "100vh", background: `linear-gradient(135deg, ${colors.bg} 0%, #0d0d1a 100%)`, color: "#f0f0f0", fontFamily: "'Segoe UI', system-ui, sans-serif", transition: "background 0.4s ease" },
-                header: { padding: "20px 24px 16px", borderBottom: `1px solid ${colors.accent}33`, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" },
-                title: { fontSize: "clamp(16px,4vw,22px)", fontWeight: "700", color: colors.accent, margin: 0 },
-                subtitle: { fontSize: "12px", color: "#aaa", margin: 0 },
-                body: { padding: "24px", maxWidth: "700px", margin: "0 auto" },
-                card: { background: `${colors.dim}cc`, border: `1px solid ${colors.accent}44`, borderRadius: "16px", padding: "28px", marginBottom: "20px" },
-                badge: { display: "inline-block", padding: "3px 12px", borderRadius: "12px", background: `${colors.accent}22`, color: colors.light, fontSize: "11px", fontWeight: "600", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "12px" },
-                qnum: { fontSize: "12px", color: "#888", marginBottom: "6px" },
-                qtext: { fontSize: "clamp(14px,3vw,16px)", lineHeight: "1.6", color: "#eee", marginBottom: "20px" },
-                progress: { height: "4px", background: "#333", borderRadius: "2px", marginBottom: "20px" },
-                btn: { width: "100%", padding: "12px 28px", borderRadius: "10px", background: colors.accent, color: "#fff", border: "none", fontSize: "15px", fontWeight: "600", cursor: "pointer", marginTop: "8px" },
-                statRow: { display: "flex", gap: "16px", marginBottom: "20px", flexWrap: "wrap" },
-                stat: { flex: "1", minWidth: "100px", background: `${colors.dim}cc`, border: `1px solid ${colors.accent}44`, borderRadius: "12px", padding: "16px", textAlign: "center" },
-                navRow: { display: "flex", gap: "10px", marginTop: "12px" },
-            };
-
-            function optStyle(idx, correct, sel, rev) {
-                let bg = `${colors.dim}88`,
-                    border = "#444",
-                    col = "#ddd";
-                if (rev) {
-                    if (idx === correct) { bg = "#1a4a2a";
-                        border = "#52b788";
-                        col = "#74c69d"; } else if (idx === sel && idx !== correct) { bg = "#4a1a1a";
-                        border = "#e94560";
-                        col = "#ff6b8a"; }
-                } else if (idx === sel) { bg = `${colors.accent}33`;
-                    border = colors.accent;
-                    col = "#fff"; }
-                return { width: "100%", display: "flex", alignItems: "flex-start", gap: "12px", padding: "12px 16px", marginBottom: "10px", borderRadius: "10px", border: `1px solid ${border}`, background: bg, color: col, cursor: rev ? "default" : "pointer", textAlign: "left", fontSize: "clamp(13px,2.5vw,14px)", lineHeight: "1.5", transition: "all 0.2s" };
-            }
-
-            function lblStyle(idx, correct, sel, rev) {
-                return { minWidth: "26px", height: "26px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700", fontSize: "13px", background: rev && idx === correct ? "#52b788" : rev && idx === sel && idx !== correct ? "#e94560" : !rev && idx === sel ? colors.accent : "#333", color: "#fff" };
-            }
-
-            function navBtn(disabled, onClick, label) {
-                return React.createElement('button', {
-                    onClick: onClick,
-                    style: { flex: 1, padding: "11px", borderRadius: "10px", background: disabled ? "#222" : colors.dim, color: disabled ? "#555" : "#ddd", border: `1px solid ${disabled ? "#333" : colors.accent + "44"}`, cursor: disabled ? "default" : "pointer", fontSize: "14px", fontWeight: "500" }
-                }, label);
-            }
-
-            if (mode === "menu") {
-                return React.createElement('div', { style: S.app },
-                    React.createElement('div', { style: S.header },
-                        React.createElement('div', null,
-                            React.createElement('p', { style: S.title }, "Conic Sections Quiz"),
-                            React.createElement('p', { style: S.subtitle }, "Parabola · Ellipse · Hyperbola")
-                        ),
-                        React.createElement('div', { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
-                            SECTIONS.map(s =>
-                                React.createElement('button', {
-                                    key: s,
-                                    onClick: () => setActiveSection(s),
-                                    style: { padding: "6px 14px", borderRadius: "20px", border: `1px solid ${activeSection === s ? colors.accent : "#444"}`, background: activeSection === s ? colors.accent : "transparent", color: activeSection === s ? "#fff" : "#aaa", cursor: "pointer", fontSize: "13px", fontWeight: activeSection === s ? "600" : "400" }
-                                }, s)
-                            )
-                        )
-                    ),
-                    React.createElement('div', { style: S.body },
-                        React.createElement('div', { style: S.card },
-                            React.createElement('span', { style: S.badge }, activeSection === "All" ? "Full Test" : activeSection),
-                            React.createElement('p', { style: { fontSize: "22px", fontWeight: "700", margin: "0 0 8px", color: "#fff" } }, activeSection === "All" ? "Complete Conic Sections" : `${activeSection} Section`),
-                            React.createElement('p', { style: { color: "#aaa", fontSize: "14px", margin: "0 0 20px" } }, activeSection === "All" ? `${questions.length} questions covering all three conic sections` : `${filtered.length} questions on ${activeSection}`),
-                            activeSection === "All" && React.createElement('div', { style: S.statRow },
-                                [
-                                    ["Parabola", 29],
-                                    ["Ellipse", 40],
-                                    ["Hyperbola", 37]
-                                ].map(([sec, cnt]) =>
-                                    React.createElement('div', { key: sec, style: S.stat },
-                                        React.createElement('div', { style: { fontSize: "28px", fontWeight: "700", color: getColors(sec).accent } }, cnt),
-                                        React.createElement('div', { style: { fontSize: "12px", color: "#888", marginTop: "4px" } }, sec)
-                                    )
-                                )
-                            ),
-                            React.createElement('button', { style: { ...S.btn, marginTop: "0" }, onClick: startQuiz }, "Start Quiz →")
-                        ),
-                        React.createElement('div', { style: { display: "flex", gap: "12px", flexWrap: "wrap" } },
-                            ["Parabola", "Ellipse", "Hyperbola"].map(sec => {
-                                const c = getColors(sec);
-                                return React.createElement('div', {
-                                    key: sec,
-                                    onClick: () => setActiveSection(sec),
-                                    style: { flex: "1", minWidth: "140px", background: `${c.dim}cc`, border: `1px solid ${c.accent}44`, borderRadius: "12px", padding: "16px", cursor: "pointer" }
-                                },
-                                    React.createElement('div', { style: { fontSize: "13px", fontWeight: "700", color: c.accent, marginBottom: "4px" } }, sec),
-                                    React.createElement('div', { style: { fontSize: "12px", color: "#888" } }, sec === "Parabola" ? 29 : sec === "Ellipse" ? 40 : 37, " questions")
-                                );
-                            })
-                        )
-                    )
-                );
-            }
-
-            if (mode === "quiz" && q) {
-                return React.createElement('div', { style: S.app },
-                    React.createElement('div', { style: S.header },
-                        React.createElement('button', { onClick: () => setMode("menu"), style: { background: "none", border: "none", color: "#888", cursor: "pointer", fontSize: "13px" } }, "← Back"),
-                        React.createElement('span', { style: { fontSize: "13px", color: "#888" } }, current + 1, " / ", shuffled.length)
-                    ),
-                    React.createElement('div', { style: S.body },
-                        React.createElement('div', { style: S.progress },
-                            React.createElement('div', { style: { height: "100%", background: colors.accent, borderRadius: "2px", width: `${((current + 1) / shuffled.length) * 100}%`, transition: "width 0.3s" } })
-                        ),
-                        React.createElement('div', { style: S.card },
-                            React.createElement('span', { style: S.badge }, q.section),
-                            React.createElement('p', { style: S.qnum }, "Q", q.id),
-                            React.createElement('p', { style: S.qtext }, q.q),
-                            q.options.map((opt, idx) =>
-                                React.createElement('button', {
-                                    key: idx,
-                                    style: optStyle(idx, q.answer, selected, revealed),
-                                    onClick: () => handleSelect(idx)
-                                },
-                                    React.createElement('span', { style: lblStyle(idx, q.answer, selected, revealed) }, LABELS[idx]),
-                                    React.createElement('span', null, opt)
-                                )
-                            ),
-                            revealed && React.createElement('button', { style: S.btn, onClick: nextQ }, current < shuffled.length - 1 ? "Next Question →" : "See Results →")
-                        )
-                    )
-                );
-            }
-
-            if (mode === "results") {
-                const bySection = {};
-                shuffled.forEach(q => {
-                    if (!bySection[q.section]) bySection[q.section] = { total: 0, correct: 0 };
-                    bySection[q.section].total++;
-                    if (answers[q.id] === q.answer) bySection[q.section].correct++;
-                });
-                return React.createElement('div', { style: S.app },
-                    React.createElement('div', { style: S.header },
-                        React.createElement('p', { style: S.title }, "Results"),
-                        React.createElement('button', { onClick: () => setMode("menu"), style: { background: "none", border: "none", color: "#888", cursor: "pointer" } }, "← Menu")
-                    ),
-                    React.createElement('div', { style: S.body },
-                        React.createElement('div', { style: S.card },
-                            React.createElement('p', { style: { fontSize: "40px", fontWeight: "800", color: pct >= 70 ? "#52b788" : pct >= 50 ? "#f4a261" : "#e94560", margin: "0 0 4px" } }, pct, "%"),
-                            React.createElement('p', { style: { color: "#aaa", margin: "0 0 20px" } }, correctCount, " out of ", shuffled.length, " correct"),
-                            React.createElement('div', { style: S.statRow },
-                                Object.entries(bySection).map(([sec, d]) => {
-                                    const c = getColors(sec);
-                                    return React.createElement('div', { key: sec, style: { ...S.stat, borderColor: `${c.accent}44` } },
-                                        React.createElement('div', { style: { fontSize: "28px", fontWeight: "700", color: c.accent } }, Math.round((d.correct / d.total) * 100), "%"),
-                                        React.createElement('div', { style: { fontSize: "12px", color: "#888" } }, sec),
-                                        React.createElement('div', { style: { fontSize: "11px", color: "#666", marginTop: "2px" } }, d.correct, "/", d.total)
-                                    );
-                                })
-                            )
-                        ),
-                        React.createElement('div', { style: { display: "flex", gap: "10px" } },
-                            React.createElement('button', { style: { ...S.btn, flex: 1, marginTop: 0 }, onClick: startReview }, "Review Answers"),
-                            React.createElement('button', { style: { ...S.btn, flex: 1, marginTop: 0, background: "#333" }, onClick: startQuiz }, "Retry")
-                        )
-                    )
-                );
-            }
-
-            if (mode === "review" && rq) {
-                const userAns = answers[rq.id];
-                const isCorrect = userAns === rq.answer;
-                return React.createElement('div', { style: S.app },
-                    React.createElement('div', { style: S.header },
-                        React.createElement('button', { onClick: () => setMode("results"), style: { background: "none", border: "none", color: "#888", cursor: "pointer", fontSize: "13px" } }, "← Results"),
-                        React.createElement('span', { style: { fontSize: "13px", color: "#888" } }, reviewIdx + 1, " / ", shuffled.length)
-                    ),
-                    React.createElement('div', { style: S.body },
-                        React.createElement('div', { style: S.progress },
-                            React.createElement('div', { style: { height: "100%", background: colors.accent, borderRadius: "2px", width: `${((reviewIdx + 1) / shuffled.length) * 100}%`, transition: "width 0.3s" } })
-                        ),
-                        React.createElement('div', { style: S.card },
-                            React.createElement('div', { style: { display: "flex", gap: "10px", marginBottom: "12px", alignItems: "center" } },
-                                React.createElement('span', { style: S.badge }, rq.section),
-                                React.createElement('span', { style: { fontSize: "12px", padding: "3px 10px", borderRadius: "12px", background: isCorrect ? "#1a4a2a" : "#4a1a1a", color: isCorrect ? "#52b788" : "#e94560", fontWeight: "600" } }, isCorrect ? "✓ Correct" : "✗ Incorrect")
-                            ),
-                            React.createElement('p', { style: S.qnum }, "Q", rq.id),
-                            React.createElement('p', { style: S.qtext }, rq.q),
-                            rq.options.map((opt, idx) =>
-                                React.createElement('div', { key: idx, style: optStyle(idx, rq.answer, userAns, true) },
-                                    React.createElement('span', { style: lblStyle(idx, rq.answer, userAns, true) }, LABELS[idx]),
-                                    React.createElement('span', null, opt)
-                                )
-                            )
-                        ),
-                        React.createElement('div', { style: S.navRow },
-                            navBtn(reviewIdx === 0, () => reviewIdx > 0 && setReviewIdx(i => i - 1), "← Prev"),
-                            navBtn(reviewIdx === shuffled.length - 1, () => reviewIdx < shuffled.length - 1 && setReviewIdx(i => i + 1), "Next →")
-                        )
-                    )
-                );
-            }
-
-            return null;
-        }
-
-        function App() {
-            const [unlocked, setUnlocked] = useState(false);
-            if (!unlocked) return React.createElement(PasswordGate, { onUnlock: () => setUnlocked(true) });
-            return React.createElement(Quiz, null);
-        }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(React.createElement(App, null));
-    </script>
-</body>
-</html>
+document.querySelectorAll("#v-home,#v-event,#v-donate,#v-honor,#v-tomb").forEach(v=>{const f=document.createElement("div");f.className="foot";f.textContent=DATA.footer||"Data is extracted around 23:50 UTC every Sunday.";v.querySelector(".wrap").append(f)});
+/* tab navigation with slide */
+const order=["home","event","donate","honor","tomb"];let cur="home";
+async function go(id){if(locked||id===cur)return;lock();const f=$("#v-"+cur),t=$("#v-"+id),dir=order.indexOf(id)>order.indexOf(cur)?1:-1;t.scrollTop=0;
+ if(RM){f.classList.remove("active");t.classList.add("active")}else{
+ t.style.transition="none";t.style.transform=`translateX(${dir*100}%)`;t.classList.add("active");void t.offsetWidth;
+ t.style.transition=f.style.transition="transform .5s cubic-bezier(.65,0,.35,1)";t.style.transform="none";f.style.transform=`translateX(${-dir*100}%)`;
+ await wait(540);f.classList.remove("active");f.style.transition=t.style.transition="none";f.style.transform="none"}
+ cur=id;unlock()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+document.querySelectorAll(".view:not(#v-home) .wrap").forEach(w=>{const b=document.createElement("button");b.className="back";b.dataset.go="home";b.textContent="← Home";w.prepend(b)});
+/* chat */
+const msgs=$("#msgs"),chs=$("#choices"),cmp=$("#composer"),inp=$("#cin"),snd=$("#csend"),stat=$("#cstat"),chat=$("#chat");
+const scroll=()=>{msgs.scrollTop=msgs.scrollHeight};
+function bubble(me){const d=document.createElement("div");d.className="m "+(me?"me":"them");return d}
+function say(t,me){const d=bubble(me);d.textContent=t;msgs.append(d);scroll();return d}
+function sys(t){const d=document.createElement("div");d.className="sys";d.textContent=t;msgs.append(d);scroll()}
+async function typing(){const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";msgs.append(ty);scroll();await wait(900);ty.remove()}
+async function reply(t){await typing();return say(t)}
+function choose(list){chs.innerHTML="";list.forEach(c=>{const b=document.createElement("button");b.textContent=c[0];b.onclick=async()=>{chs.innerHTML="";say(c[0],1);await c[1]()};chs.append(b)})}
+/* "Sure. Tap here to begin." - the word "begin" is the trigger */
+async function replyBegin(){await typing();const d=bubble(),t=document.createElement("button");t.type="button";t.className="trig";t.textContent="begin";
+ t.onclick=e=>{const r=t.getBoundingClientRect(),x=e.detail?e.clientX:r.left+r.width/2,y=e.detail?e.clientY:r.top+r.height/2;begin(x,y)};
+ d.append("Sure. Tap here to ",t,".");msgs.append(d);scroll();openComposer()}
+/* composer: letters, digits and spaces only, 50 characters max */
+const BAD=/[^\p{L}\p{N}\p{M} ]/gu,clean=v=>Array.from(v.replace(/\s+/g," ").replace(BAD,"")).slice(0,50).join("");
+let busy=false,sent=0,done=false;
+function openComposer(){if(!cmp.hidden)return;cmp.hidden=false;chat.classList.add("hasc");scroll()}
+function sanitize(){if(inp.disabled)return;const v=inp.value,p=inp.selectionStart??v.length,c=clean(v);if(c!==v){const q=clean(v.slice(0,p)).length;inp.value=c;try{inp.setSelectionRange(q,q)}catch(_){}}}
+inp.addEventListener("input",e=>{if(!e.isComposing)sanitize()});
+inp.addEventListener("compositionend",sanitize);
+async function send(){if(busy||done||locked)return;const t=clean(inp.value).trim();if(!t)return;busy=true;inp.value="";say(t,1);await reply("Zzz...");
+ if(!sent++){stat.textContent="Asleep";choose([["You lazybones.",async()=>{done=true;inp.disabled=snd.disabled=true;inp.placeholder="";}]])}busy=false}
+snd.onclick=send;
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();send()}});
+/* script */
+const SUM="I'm here to see the clan's season 7 summary.";
+const summary=()=>replyBegin();
+const need=async()=>{await reply("What do you need?");choose([[SUM,summary],["I'm here to lick you.",async()=>{await reply("You ungrateful, perverted, uneducated wretch. The worst person alive.");sys("HồĐào has blocked you")}]])};
+const who=async()=>{await reply("I'm HồĐào, a supermajor of TheBlackArmy since the start of season 7, and queen of TheBlackArmy since the clan reached level 13, up to now.");choose([[SUM,summary]])};
+choose([["Is anyone here?",async()=>{await reply("Zzz...");choose([["Who are you?",who],["Oh, sleeping all day like this, it must be HồĐào.",need]])}],["Hello, is this HồĐào?",need]]);
+/* opening sequence */
+const ov=$("#ov"),oi=$("#ovin");let timer,left=false;
+async function begin(x,y){lock();ov.style.display="flex";ov.style.opacity=1;
+ if(RM){ov.style.clipPath="none"}else{ov.style.transition="none";ov.style.clipPath=`circle(0px at ${x}px ${y}px)`;void ov.offsetWidth;ov.style.transition="clip-path .9s ease-in";ov.style.clipPath=`circle(150vmax at ${x}px ${y}px)`}
+ await wait(950);$("#chat").hidden=true;$("#main").hidden=false;oi.style.opacity=1;unlock();timer=setTimeout(leave,12000)}
+async function leave(){if(left||locked)return;left=true;clearTimeout(timer);lock();ov.style.transition="opacity .6s";ov.style.opacity=0;await wait(650);ov.style.display="none";unlock()}
+$("#skip").onclick=leave;
+</script><style>#ev-tabs{margin-bottom:12px}#ev-body .card{margin-top:12px;overflow-x:auto}#ev-body td,#ev-body th{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}#ev-body td:nth-child(2),#ev-body th:nth-child(2){text-align:left;overflow-wrap:anywhere}#ev-body td small{display:block;opacity:.65}#ev-body summary{cursor:pointer;margin:6px 0}#ev-body li{margin:5px 0}#ev-body ul{padding-left:18px}</style>
+<script>(()=>{
+const EV=DATA.event||[],BOSS=DATA.boss||{};let tab="Leaderboard",wk=EV.length-1,by="total";
+const N=n=>esc(dn(n)),num=v=>Math.round(v).toLocaleString("en-US");
+const chips=(a,cur,k)=>`<div class="chips">${a.map(([v,l])=>`<button class="chip${v===cur?" on":""}" data-${k}="${v}">${l}</button>`).join("")}</div>`;
+const table=(h,rows)=>rows.length?`<table><tr><th>#</th><th>Member</th>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map((r,i)=>`<tr><td>${1+rows.findIndex(q=>q.key===r.key)}</td><td>${r.name}</td>${r.c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`:'<p class="sub">No results yet.</p>';
+function tally(pick){const m=new Map;EV.forEach(w=>pick(w).forEach(n=>{if(!m.has(n))m.set(n,[]);m.get(n).push(w.s)}));
+return [...m].sort((a,b)=>b[1].length-a[1].length).map(([n,w])=>({key:w.length,name:N(n),c:[w.length,w.join(", ")]}))}
+const scored=e=>w=>w.r.filter(r=>r[6][e]>0).map(r=>r[0]);
+const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
+const rules=a=>`<details><summary>Rules</summary><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
+const R={guess:["Held every week before the clan war: predict the opponent clan.","You need the Worker role.","One guess for each eligible account you own in the clan.","Edited messages and guesses sent after the reveal do not count."],
+coop:["Clan coop every Saturday. Deal as much damage to the crab or termite as possible.","No pets.","No buffs obtained through Gems.","Tickseed is banned. Marigold and Guaraná are allowed for speed buffs only.","8-Ant and 7-Ant starters are ranked separately. A category runs only with at least 5 participants."],
+frog:["Saturday 16:00 UTC, or right after Clan Coop if it is still running. Survive as long as possible; pets, Gems, flowers and sabotage are allowed.","Failing the Frog through game mechanics costs 100 TBA Points and bars you from newly created event lobbies.","At the 50% mark, penalties apply only if 2 or more players fail.","At the 25% mark (Canon Phase), record your screen. If the lobby fails, anyone who cannot prove they were not responsible is penalized.","Leaving or disconnecting is penalized before the Canon Phase, allowed after it.","No spitting or killing the Frog after the Canon Phase.","Reviving with Gems after losing all 3 lives still counts as a failure.","No AFK. Before the Canon Phase, damage and spit stats must rise every 30 seconds (game delays excluded). Afterwards you must still enter the battlefield.","A second lobby opens only when the first is full; both run at once."],
+rank:["A one-time event lasting 2 weeks. Your tier is based on the weekly donation report.","Trophies gained inside each tier are multiplied by that tier: Bronze 700–1,999 ×1, Silver 2,000–2,999 ×1.2, Gold 3,000–5,999 ×1.5, Platinum 6,000–9,999 ×2, Diamond 10,000–24,999 ×4, Emerald 25,000+ ×10.","Example: climbing from 2,500 to 7,500 gives 499×1.2 + 2,999×1.5 + 1,500×2 = 8,097.3 Rank Points."]};
+function board(){if(!EV.length)return'<p class="sub">No event data yet.</p>';const w=EV[wk];
+const val=r=>by==="total"?r[5]:r[2]+r[3]+r[4];
+const rows=[...w.r].sort((a,b)=>val(b)-val(a)).map(r=>{const src=[["Carried over",r[1]],["Donate",r[2]],["Clan war",r[3]],...Object.entries(r[6])].filter(x=>x[1]).map(x=>`${x[0]} ${x[1]>0?"+":""}${num(x[1])}`);return{key:val(r),name:N(r[0])+`<small>${src.join(", ")||"No points"}</small>`,c:[num(val(r))]}});
+return chips(EV.map((w,i)=>[i,"Week "+w.s]),wk,"wk")+'<p></p>'+chips([["total","Total"],["week","Earned this week"]],by,"by")+card("Week "+w.s,table(["Points"],rows))}
+function mini(){const boss=["Crab","Termite","Frog"].map(b=>[b,tally(w=>(BOSS[w.s]||{})[b]||[])]).filter(x=>x[1].length);
+const rank=EV.flatMap(w=>w.r.filter(r=>r[6].Rank).map(r=>({key:r[6].Rank,name:N(r[0]),c:[num(r[6].Rank)]}))).sort((a,b)=>b.key-a.key);
+return card("Guess Our Opponent",rules(R.guess)+table(["Wins","Weeks"],tally(scored("Guess"))))
++card("Coop party and Frog survival",'<h4>Crab and termite</h4>'+rules(R.coop)+'<h4>Frog survival</h4>'+rules(R.frog)+(boss.length?boss.map(([b,r])=>`<h4>${b} winners</h4>`+table(["Wins","Weeks"],r)).join(""):'<p class="sub">Weeks with points from crab, termite or frog. Winners per boss are not recorded yet.</p>'+table(["Weeks","Which"],tally(scored("Coop")))))
++card("Rank event",rules(R.rank)+table(["TBA Points"],rank))}
+function war(){const m=new Map;EV.forEach(w=>w.r.forEach(r=>{if(!r[3])return;const a=m.get(r[0])||m.set(r[0],[0,0,0,0,0]).get(r[0]);a[0]+=r[3];a[1]++;const i={200:2,150:3,100:4}[r[3]];if(i)a[i]++}));
+return card("Clan war, season total",'<p class="sub">Excellent = a 200-point week.</p>'+table(["Points","Weeks","Excellent","150","100"],[...m].sort((a,b)=>b[1][0]-a[1][0]||b[1][2]-a[1][2]).map(([n,a])=>({key:a[0],name:N(n),c:[num(a[0]),...a.slice(1)]}))))}
+function draw(){$("#ev-tabs").innerHTML=["Leaderboard","Mini events","Clan war"].map(t=>`<button class="chip${t===tab?" on":""}" data-tab="${t}">${t}</button>`).join("");
+$("#ev-body").innerHTML=tab==="Leaderboard"?board():tab==="Mini events"?mini():war()}
+$("#v-event").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;if(d.tab)tab=d.tab;else if(d.wk)wk=+d.wk;else if(d.by)by=d.by;else return;draw()});
+document.addEventListener("click",e=>{const b=e.target.closest("#v-home [data-go=event]");if(!b)return;tab=b.classList.contains("b-me")?"Mini events":b.classList.contains("b-cw")?"Clan war":"Leaderboard";draw()},true);
+draw();
+const L=EV.at(-1),top=L?[...L.r].sort((a,b)=>b[5]-a[5]):[],cw=new Map;EV.forEach(w=>w.r.forEach(r=>cw.set(r[0],(cw.get(r[0])||0)+r[3])));const best=[...cw].sort((a,b)=>b[1]-a[1])[0];
+$(".b-ev .big").textContent=L?num(top.reduce((t,r)=>t+r[5],0)):"–";$(".b-ev small").textContent=L?"Clan total points, week "+L.s:"No data yet";
+$(".b-lb small").textContent=top.slice(0,3).map((r,i)=>`${i+1}. ${dn(r[0])}`).join("  ")||"No data yet";
+$(".b-cw small").textContent=best?`Top: ${dn(best[0])}, ${num(best[1])} points`:"No data yet";
+})();</script>
+</body></html>
